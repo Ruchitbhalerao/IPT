@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
@@ -10,8 +10,6 @@ import {
   FileText,
   Layout,
   Mail,
-  MapPin,
-  Menu,
   Search,
   X,
 } from "lucide-react";
@@ -19,33 +17,17 @@ import {
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import iptLogo from "@/assets/ipt-meet-2027-logo.webp";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+  SectionHeading,
+  SectionIndex,
+  SiteFooter,
+  SiteHeader,
+  SocialPillLinks,
+} from "@/components/site-chrome";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { SOCIAL_LINKS } from "@/lib/social-links";
+import { BROCHURE_URL, EMAIL, contactPeople, ctaPrimary } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ content */
-
-const EMAIL = "iptmeet@gmail.com";
-const CONCEPT_NOTE = "/downloads/ipt-meet-2027-concept-note.pdf";
-
-const navItems = [
-  { label: "Home", href: "#home", id: "home" },
-  { label: "About", href: "#about", id: "about" },
-  { label: "Conference Brochure", href: null, id: null },
-  { label: "Call for Papers", href: "#cfp", id: "cfp" },
-  { label: "Dates & Registration", href: "#dates-registration", id: "dates-registration" },
-  { label: "Leadership", href: "#leadership", id: "leadership" },
-  { label: "Contact Us", href: "#contact", id: "contact" },
-] as const;
-
-const sectionIds = ["home", "about", "cfp", "dates-registration", "leadership", "contact"];
 
 const journey = [
   { step: "01", title: "Ideas", note: "Discover" },
@@ -211,267 +193,12 @@ const leadershipGroups = [
   },
 ];
 
-const contactPeople = [
-  { name: "Ms. R. Chameli", phone: "+91-9566038945", href: "tel:+919566038945" },
-  { name: "Ms. Rishika Seal", phone: "+91-8897719214", href: "tel:+918897719214" },
-];
-
-/* ------------------------------------------------------------------- pieces */
-
-const ctaPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-sm bg-brand-magenta px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-magenta/25 transition hover:bg-brand-magenta/90 hover:shadow-xl hover:shadow-brand-magenta/30";
-
-/**
- * Architectural index kicker: a two-digit mono number, slash separator, crisp
- * uppercase label and a short hairline rule instead of a floating dot.
- */
-function SectionIndex({
-  index,
-  label,
-  tone = "light",
-}: {
-  index: string;
-  label: string;
-  tone?: "light" | "dark";
-}) {
-  const dark = tone === "dark";
-  return (
-    <div className="flex items-center gap-3">
-      <p
-        className={cn(
-          "flex items-center gap-2.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em]",
-          dark ? "text-brand-teal-soft/80" : "text-brand-teal",
-        )}
-      >
-        <span
-          className={cn(
-            "font-mono text-xs font-bold",
-            dark ? "text-brand-magenta-soft" : "text-brand-magenta",
-          )}
-        >
-          {index}
-        </span>
-        <span aria-hidden="true" className={dark ? "text-white/25" : "text-brand-line"}>
-          /
-        </span>
-        <span>{label}</span>
-      </p>
-      <span
-        aria-hidden="true"
-        className={cn("h-px min-w-8 max-w-[4rem] flex-1", dark ? "bg-white/20" : "bg-brand-line")}
-      />
-    </div>
-  );
-}
-
-function SectionHeading({
-  index,
-  label,
-  title,
-  description,
-  tone = "light",
-  titleId,
-}: {
-  index: string;
-  label: string;
-  title: string;
-  description?: string;
-  tone?: "light" | "dark";
-  titleId?: string;
-}) {
-  const dark = tone === "dark";
-  return (
-    <div className="max-w-3xl">
-      <SectionIndex index={index} label={label} tone={tone} />
-      <h2
-        id={titleId}
-        className={cn(
-          "mt-3 text-3xl font-bold tracking-tight sm:text-4xl",
-          dark ? "text-white" : "text-brand-navy",
-        )}
-      >
-        {title}
-      </h2>
-      {description ? (
-        <p
-          className={cn(
-            "mt-4 text-base leading-relaxed sm:text-lg",
-            dark ? "text-white/70" : "text-brand-slate",
-          )}
-        >
-          {description}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-function BrandLockup({ className, compact = false }: { className?: string; compact?: boolean }) {
-  return (
-    <span className={cn("flex items-center gap-3 transition-all duration-300 ease-out", className)}>
-      <img
-        src={iptLogo}
-        alt="IPT Meet 2027 — From Ideas to Impact"
-        className={cn(
-          "w-auto object-contain transition-all duration-300 ease-out",
-          compact
-            ? "h-7 max-w-[6.5rem] sm:h-8 sm:max-w-[8rem]"
-            : "h-9 max-w-[8.5rem] sm:h-10 sm:max-w-[10rem]",
-        )}
-      />
-      <span
-        className={cn(
-          "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
-          compact ? "h-7" : "h-9",
-        )}
-        aria-hidden="true"
-      />
-      <img
-        src={iitJubilee}
-        alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
-        className={cn(
-          "w-auto shrink-0 object-contain transition-all duration-300 ease-out",
-          compact ? "h-7 sm:h-8" : "h-9 sm:h-10",
-        )}
-      />
-    </span>
-  );
-}
-
-/* -------------------------------------------------------------- social links */
-
-/** Renders a crisp monochrome brand glyph from the shared SOCIAL_LINKS config. */
-function SocialIcon({ path, size, className }: { path: string; size: number; className?: string }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      className={className}
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d={path} />
-    </svg>
-  );
-}
-
-/** Horizontal pill links with an icon, platform name and public handle. */
-function SocialPillLinks({ className }: { className?: string }) {
-  return (
-    <ul className={cn("flex flex-wrap gap-2", className)}>
-      {SOCIAL_LINKS.map(({ platform, url, label, ariaLabel, iconPath }) => (
-        <li key={platform}>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={ariaLabel}
-            className="group inline-flex items-center gap-2 rounded-sm border border-brand-line bg-white px-3 py-2 text-xs font-semibold text-brand-navy shadow-sm transition-all duration-300 ease-out hover:border-brand-teal hover:bg-brand-teal-soft hover:text-brand-teal"
-          >
-            <SocialIcon
-              path={iconPath}
-              size={16}
-              className="shrink-0 text-brand-teal/90 transition-colors group-hover:text-brand-teal"
-            />
-            <span>{platform}</span>
-            <span className="font-normal text-brand-slate/70 transition-colors group-hover:text-brand-teal/70">
-              · {label}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Compact row of square icon-only links, styled for a light or dark surface. */
-function SocialIconLinks({
-  tone = "light",
-  className,
-}: {
-  tone?: "light" | "dark";
-  className?: string;
-}) {
-  const dark = tone === "dark";
-  return (
-    <ul className={cn("flex items-center gap-2", className)}>
-      {SOCIAL_LINKS.map(({ platform, url, ariaLabel, iconPath }) => (
-        <li key={platform}>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={ariaLabel}
-            className={cn(
-              "grid h-9 w-9 place-items-center rounded-sm border transition-all duration-300 ease-out",
-              dark
-                ? "border-white/15 bg-white/[0.04] text-white/70 hover:border-brand-teal hover:bg-brand-teal hover:text-white"
-                : "border-brand-line bg-white text-brand-navy/70 hover:border-brand-teal hover:bg-brand-teal-soft hover:text-brand-teal",
-            )}
-          >
-            <SocialIcon path={iconPath} size={17} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 /* --------------------------------------------------------------------- page */
 
 export function ConferenceSite() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [brochureOpen, setBrochureOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
-  const [activeId, setActiveId] = useState("home");
-  const [collapsed, setCollapsed] = useState(false);
   const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-
-  const openBrochure = useCallback(() => {
-    setMenuOpen(false);
-    setBrochureOpen(true);
-  }, []);
-
-  useEffect(() => {
-    if (!menuOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setCollapsed(window.scrollY > 24);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActiveId(visible.target.id);
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.2, 0.5, 1] },
-    );
-
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(
     () => () => {
@@ -519,133 +246,7 @@ export function ConferenceSite() {
 
   return (
     <main className="min-h-dvh bg-white">
-      {/* ------------------------------------------------------------ header */}
-      <header
-        className={cn(
-          "sticky top-0 z-50 border-b border-brand-line/80 bg-white/85 backdrop-blur-xl transition-shadow duration-300 supports-[backdrop-filter]:bg-white/75",
-          collapsed && "shadow-sm",
-        )}
-      >
-        <div
-          className={cn(
-            "shell flex items-center justify-between gap-4 transition-[height] duration-300 ease-out",
-            collapsed ? "h-14" : "h-16 lg:h-20",
-          )}
-        >
-          <a
-            href="#home"
-            onClick={() => setActiveId("home")}
-            className="flex shrink-0 items-center rounded-sm py-1"
-            aria-label="IPT Meet 2027 home"
-          >
-            <BrandLockup compact={collapsed} />
-          </a>
-
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Main navigation">
-            {navItems.map((item) =>
-              item.href ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setActiveId(item.id)}
-                  className={cn(
-                    "rounded-sm px-3 text-sm font-medium transition-all duration-300",
-                    collapsed ? "py-1.5" : "py-2",
-                    activeId === item.id
-                      ? "bg-brand-surface text-brand-navy"
-                      : "text-brand-navy/70 hover:bg-brand-surface hover:text-brand-navy",
-                  )}
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={openBrochure}
-                  className={cn(
-                    "ml-2 inline-flex items-center rounded-sm bg-brand-magenta px-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-magenta/90",
-                    collapsed ? "py-1.5" : "py-2",
-                  )}
-                >
-                  {item.label}
-                </button>
-              ),
-            )}
-          </nav>
-
-          <div className="flex items-center gap-2 xl:hidden">
-            <button
-              type="button"
-              onClick={openBrochure}
-              className="hidden items-center rounded-sm bg-brand-magenta px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-magenta/90 sm:inline-flex"
-            >
-              Brochure
-            </button>
-            <button
-              type="button"
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="grid h-10 w-10 place-items-center rounded-sm border border-brand-line bg-white text-brand-navy transition hover:bg-brand-surface"
-            >
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-
-        {menuOpen ? (
-          <>
-            <button
-              type="button"
-              aria-label="Close menu"
-              className="fixed inset-0 z-40 bg-brand-navy/20 xl:hidden"
-              onClick={closeMenu}
-            />
-            <nav
-              id="mobile-navigation"
-              aria-label="Mobile navigation"
-              className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-brand-line bg-white px-5 pt-3 pb-6 shadow-xl xl:hidden"
-            >
-              <ul className="flex flex-col divide-y divide-brand-line">
-                {navItems.map((item) => (
-                  <li key={item.label}>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        onClick={() => {
-                          setActiveId(item.id);
-                          closeMenu();
-                        }}
-                        className="flex items-center justify-between py-3.5 text-base font-medium text-brand-navy"
-                      >
-                        {item.label}
-                        <ArrowRight size={16} className="text-brand-teal" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={openBrochure}
-                        className="my-3 inline-flex w-full items-center justify-center rounded-sm bg-brand-magenta px-5 py-3 text-sm font-semibold text-white"
-                      >
-                        {item.label}
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-4 border-t border-brand-line pt-4">
-                <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
-                  Follow IPT Meet 2027
-                </p>
-                <SocialIconLinks />
-              </div>
-            </nav>
-          </>
-        ) : null}
-      </header>
+      <SiteHeader />
 
       {/* -------------------------------------------------------------- hero */}
       <section id="home" className="relative overflow-hidden scroll-mt-20 bg-brand-navy-deep">
@@ -951,6 +552,108 @@ export function ConferenceSite() {
         </div>
       </section>
 
+      {/* ---------------------------------------------- executive programme CTA */}
+      <section
+        aria-labelledby="executive-callout-title"
+        className="border-y border-brand-line bg-brand-surface py-16 sm:py-20"
+      >
+        <div className="shell">
+          <div className="relative overflow-hidden rounded-sm border border-brand-line bg-brand-navy p-8 text-white sm:p-12">
+            <div
+              className="pointer-events-none absolute -top-12 -right-12 h-56 w-56 rounded-full bg-brand-teal/10 blur-3xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-12 -left-12 h-56 w-56 rounded-full bg-brand-magenta/10 blur-3xl"
+              aria-hidden="true"
+            />
+
+            <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
+              <div>
+                <SectionIndex index="02.2" label="Executive Programme" tone="dark" />
+                <h2
+                  id="executive-callout-title"
+                  className="mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white"
+                >
+                  IIT Kharagpur Executive Programme in DeepTech Strategy &amp; Commercialisation
+                </h2>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
+                  A 60-hour blended executive development certificate programme — from innovation
+                  and IP governance to technology transfer and market leadership. Includes IPT Meet
+                  2027 conference access.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {["60 Hours (Blended Mode)", "15 Jan – 15 Aug 2027", "Alternate Weekends"].map(
+                    (pill) => (
+                      <span
+                        key={pill}
+                        className="inline-flex items-center rounded-sm border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-white/85"
+                      >
+                        {pill}
+                      </span>
+                    ),
+                  )}
+                </div>
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                  <Link to="/executive-programme" className={ctaPrimary}>
+                    Explore Programme &amp; FAQs
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                  <a
+                    href={BROCHURE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-teal hover:bg-white/10"
+                  >
+                    Download Programme Brochure
+                    <Download size={16} aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="rounded-sm border border-white/15 bg-white p-7 text-brand-navy sm:p-9">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-teal">
+                  Executive Development Certificate Programme
+                </p>
+                <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-brand-navy">
+                  60 Hours
+                </p>
+                <p className="mt-1 text-sm text-brand-slate">
+                  30 hours of structured modules + 30 hours of applied project work
+                </p>
+                <div className="mt-6 space-y-3 border-t border-brand-line pt-6 text-sm">
+                  <p className="flex items-center justify-between gap-4">
+                    <span className="text-brand-slate">Duration</span>
+                    <span className="font-semibold">15 Jan – 15 Aug 2027</span>
+                  </p>
+                  <p className="flex items-center justify-between gap-4">
+                    <span className="text-brand-slate">Mode</span>
+                    <span className="font-semibold">Blended · Alternate Weekends</span>
+                  </p>
+                  <p className="flex items-center justify-between gap-4">
+                    <span className="text-brand-slate">Conference</span>
+                    <span className="font-semibold">IPT Meet 2027 included</span>
+                  </p>
+                </div>
+                <div className="mt-6 flex items-center gap-3 border-t border-brand-line pt-5">
+                  <img
+                    src={iitJubilee}
+                    alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
+                    className="h-11 w-auto shrink-0 object-contain"
+                  />
+                  <p className="text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-brand-slate">
+                    IIT Kharagpur
+                    <br />
+                    Platinum Jubilee · 1951–2027
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---------------------------------------------------------------- cfp */}
       <section
         id="cfp"
@@ -1087,7 +790,7 @@ export function ConferenceSite() {
             ) : null}
           </div>
 
-          <div className="mt-12 relative rounded-sm border border-brand-line bg-brand-navy p-8 text-white sm:p-12 lg:p-14">
+          <div className="mt-12 relative overflow-hidden rounded-sm border border-brand-line bg-brand-navy p-8 text-white sm:p-12 lg:p-14">
             <div
               className="pointer-events-none absolute -top-10 -right-10 h-48 w-48 rounded-full bg-brand-teal/[0.08] blur-3xl"
               aria-hidden="true"
@@ -1478,188 +1181,7 @@ export function ConferenceSite() {
         </div>
       </section>
 
-      {/* ------------------------------------------------------------- footer */}
-      <footer className="border-t border-white/10 bg-brand-navy text-white">
-        <div className="shell grid gap-10 py-14 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16 lg:py-16">
-          <div>
-            <div className="inline-flex items-center gap-4 rounded-sm bg-white px-4 py-3">
-              <img
-                src={iptLogo}
-                alt="IPT Meet 2027"
-                className="h-9 w-auto max-w-[8rem] object-contain"
-              />
-              <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
-              <img
-                src={iitJubilee}
-                alt="IIT Kharagpur Platinum Jubilee emblem"
-                className="h-9 w-auto object-contain"
-              />
-            </div>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-              IPT Meet 2027 — From Ideas to Impact. Hosted by IIT Kharagpur, celebrating its
-              Platinum Jubilee (August 18, 2025 – August 18, 2027).
-            </p>
-            <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
-              25–27 February 2027 · Mumbai, India
-            </p>
-            <div className="mt-6">
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
-                Follow IPT Meet 2027
-              </p>
-              <SocialIconLinks tone="dark" />
-            </div>
-          </div>
-
-          <nav aria-label="Footer navigation">
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              Quick links
-            </h2>
-            <ul className="mt-4 space-y-2.5">
-              {navItems
-                .filter((item) => item.href)
-                .map((item) => (
-                  <li key={item.label}>
-                    <a
-                      href={item.href ?? "#home"}
-                      className="text-sm text-white/70 transition hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              <li>
-                <a
-                  href={CONCEPT_NOTE}
-                  download
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
-                >
-                  Concept Note (PDF)
-                  <Download size={13} aria-hidden="true" />
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          <div>
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              Contact
-            </h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/70">
-              <li>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="inline-flex items-start gap-2 break-all transition hover:text-white"
-                >
-                  <Mail
-                    size={15}
-                    className="mt-1 shrink-0 text-brand-teal-soft"
-                    aria-hidden="true"
-                  />
-                  {EMAIL}
-                </a>
-              </li>
-              {contactPeople.map((person) => (
-                <li key={person.name}>
-                  <a
-                    href={person.href}
-                    className="inline-flex items-start gap-2 transition hover:text-white"
-                  >
-                    <span>
-                      {person.name} · {person.phone}
-                    </span>
-                  </a>
-                </li>
-              ))}
-              <li className="text-sm text-white/70">
-                <a
-                  href="https://www.iitkgp.ac.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="transition hover:text-white"
-                >
-                  www.iitkgp.ac.in
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10">
-          <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-white/50">
-              © 2026–2027 IPT Meet · Indian Institute of Technology Kharagpur. All rights reserved.
-            </p>
-            <a
-              href="#home"
-              className="inline-flex w-fit items-center gap-2 rounded-sm border border-white/15 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-white/30 hover:text-white"
-            >
-              Back to top
-              <ArrowUp size={14} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </footer>
-
-      {/* ---------------------------------------------------- brochure dialog */}
-      <Dialog open={brochureOpen} onOpenChange={setBrochureOpen}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl gap-0 overflow-y-auto rounded-sm border-brand-line p-0 text-white sm:rounded-sm">
-          <div className="bg-brand-navy px-6 py-7 sm:px-8">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-teal-soft/75">
-              Conference brochure
-            </p>
-            <DialogHeader className="mt-2 space-y-2 text-left">
-              <DialogTitle className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Two documents, one conference
-              </DialogTitle>
-              <DialogDescription className="text-sm leading-relaxed text-white/70">
-                The Concept Note is ready for immediate download. The full Official Conference
-                Brochure — with paper templates and registration links — is forthcoming.
-              </DialogDescription>
-            </DialogHeader>
-          </div>
-
-          <div className="space-y-4 px-6 py-6 sm:px-8">
-            <div className="rounded-sm border border-brand-line bg-white p-5">
-              <div className="flex items-center justify-between">
-                <span className="rounded-sm bg-brand-teal-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-teal">
-                  Available now
-                </span>
-              </div>
-              <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                IPT Meet 2027 Concept Note
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
-                Conference concept, themes, tracks, and contact details in one document.
-              </p>
-              <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
-                <Download size={16} aria-hidden="true" />
-                Download Concept Note
-              </a>
-            </div>
-
-            <div className="rounded-sm border border-dashed border-brand-line bg-brand-surface p-5">
-              <div className="flex items-center justify-between">
-                <span className="rounded-sm bg-brand-magenta-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-magenta">
-                  Forthcoming
-                </span>
-              </div>
-              <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                Official Conference Brochure
-              </h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
-                Paper templates, submission guidelines, registration fee tiers, and the submission
-                portal will be published here as soon as they are released.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex justify-end border-t border-brand-line px-6 py-4 sm:px-8">
-            <DialogClose className="inline-flex items-center justify-center rounded-sm border border-brand-line bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition hover:bg-brand-surface">
-              Close
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
+      <SiteFooter />
     </main>
   );
 }
