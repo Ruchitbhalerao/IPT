@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowRight, ArrowUp, Download, Mail, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Download, Mail, Menu, X } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import iptLogo from "@/assets/ipt-meet-2027-logo.webp";
@@ -367,6 +367,40 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
     );
   };
 
+  // The executive programme is a focused microsite: no conference navigation here.
+  if (!isHome) {
+    return (
+      <header className="sticky top-0 z-50 border-b border-brand-line/80 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75">
+        <div
+          className={cn(
+            "shell flex items-center justify-between gap-4 transition-[height] duration-300 ease-out",
+            collapsed ? "h-14" : "h-16 lg:h-20",
+          )}
+        >
+          <Link
+            to="/"
+            hash="home"
+            className="flex shrink-0 items-center rounded-sm py-1"
+            aria-label="IPT Meet 2027 home"
+          >
+            <BrandLockup compact={collapsed} />
+          </Link>
+          <Link
+            to="/"
+            hash="home"
+            className={cn(
+              "inline-flex shrink-0 items-center gap-2 rounded-sm bg-brand-magenta px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-magenta/90 sm:px-4 sm:text-sm",
+              collapsed ? "py-1.5" : "py-2",
+            )}
+          >
+            <ArrowLeft size={16} aria-hidden="true" />
+            Back to conference website
+          </Link>
+        </div>
+      </header>
+    );
+  }
+
   return (
     <>
       <header
@@ -529,7 +563,12 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
 
   return (
     <footer className="border-t border-white/10 bg-brand-navy text-white">
-      <div className="shell grid gap-10 py-14 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16 lg:py-16">
+      <div
+        className={cn(
+          "shell grid gap-10 py-14 lg:gap-16 lg:py-16",
+          isHome ? "lg:grid-cols-[1.4fr_0.8fr_0.9fr]" : "lg:grid-cols-[1.4fr_0.9fr]",
+        )}
+      >
         <div>
           <div className="inline-flex items-center gap-4 rounded-sm bg-white px-4 py-3">
             <img
@@ -559,62 +598,64 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
           </div>
         </div>
 
-        <nav aria-label="Footer navigation">
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
-            Quick links
-          </h2>
-          <ul className="mt-4 space-y-2.5">
-            {navItems
-              .filter((item) => item.href?.startsWith("#"))
-              .map((item) => (
-                <li key={item.label}>
-                  {isHome ? (
-                    <a
-                      href={item.href}
-                      className="text-sm text-white/70 transition hover:text-white"
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <Link
-                      to="/"
-                      hash={(item.href ?? "#home").slice(1)}
-                      className="text-sm text-white/70 transition hover:text-white"
-                    >
-                      {item.label}
-                    </Link>
-                  )}
-                </li>
-              ))}
-            <li>
-              <Link
-                to="/executive-programme"
-                className="text-sm text-white/70 transition hover:text-white"
-              >
-                Executive Programme
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/executive-programme"
-                hash="faqs"
-                className="text-sm text-white/70 transition hover:text-white"
-              >
-                FAQs
-              </Link>
-            </li>
-            <li>
-              <a
-                href={CONCEPT_NOTE}
-                download
-                className="inline-flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
-              >
-                Concept Note (PDF)
-                <Download size={13} aria-hidden="true" />
-              </a>
-            </li>
-          </ul>
-        </nav>
+        {isHome ? (
+          <nav aria-label="Footer navigation">
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+              Quick links
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {navItems
+                .filter((item) => item.href?.startsWith("#"))
+                .map((item) => (
+                  <li key={item.label}>
+                    {isHome ? (
+                      <a
+                        href={item.href}
+                        className="text-sm text-white/70 transition hover:text-white"
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link
+                        to="/"
+                        hash={(item.href ?? "#home").slice(1)}
+                        className="text-sm text-white/70 transition hover:text-white"
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              <li>
+                <Link
+                  to="/executive-programme"
+                  className="text-sm text-white/70 transition hover:text-white"
+                >
+                  Executive Programme
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/executive-programme"
+                  hash="faqs"
+                  className="text-sm text-white/70 transition hover:text-white"
+                >
+                  FAQs
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={CONCEPT_NOTE}
+                  download
+                  className="inline-flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
+                >
+                  Concept Note (PDF)
+                  <Download size={13} aria-hidden="true" />
+                </a>
+              </li>
+            </ul>
+          </nav>
+        ) : null}
 
         <div>
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
@@ -684,7 +725,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
               hash="home"
               className="inline-flex w-fit items-center gap-2 rounded-sm border border-white/15 px-4 py-2 text-xs font-semibold text-white/80 transition hover:border-white/30 hover:text-white"
             >
-              Back to conference
+              Back to conference website
               <ArrowUp size={14} aria-hidden="true" />
             </Link>
           )}
