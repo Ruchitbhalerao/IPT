@@ -14,7 +14,9 @@ import {
   X,
 } from "lucide-react";
 
+import iitBombayLogo from "@/assets/iit-bombay-logo.svg";
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
+import iitKharagpurLogo from "@/assets/iit-kharagpur-logo.svg";
 import miptBadge from "@/assets/mipt-meet-2027-badge.webp";
 import miptFullLogo from "@/assets/mipt-meet-2027-full-logo.webp";
 import {
@@ -468,22 +470,35 @@ export function ConferenceSite() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center gap-3 border-t border-brand-line pt-5">
-                <img
-                  src={iitJubilee}
-                  alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
-                  className="h-11 w-auto shrink-0 object-contain"
-                />
-                <div className="min-w-0 border-l border-brand-line pl-3">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-brand-slate">
-                    Hosted by
-                  </p>
-                  <p className="font-display text-sm font-bold leading-tight text-brand-navy">
-                    IIT Kharagpur
-                  </p>
-                  <p className="mt-0.5 text-[10px] leading-snug text-brand-slate">
-                    Platinum Jubilee · 1951–2027
-                  </p>
+              <div className="mt-6 border-t border-brand-line pt-5">
+                <p className="text-center text-[9px] font-bold uppercase tracking-[0.2em] text-brand-slate">
+                  Hosted by
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-4">
+                  <div className="flex flex-col items-center gap-2 text-center">
+                    <img
+                      src={iitKharagpurLogo}
+                      alt="Indian Institute of Technology Kharagpur"
+                      className="h-14 w-auto object-contain"
+                    />
+                    <p className="font-display text-xs font-bold leading-tight text-brand-navy">
+                      IIT Kharagpur
+                    </p>
+                    <p className="text-[9px] leading-snug text-brand-slate">
+                      Kharagpur, West Bengal
+                    </p>
+                  </div>
+                  <div className="flex flex-col items-center gap-2 border-l border-brand-line text-center">
+                    <img
+                      src={iitBombayLogo}
+                      alt="Indian Institute of Technology Bombay"
+                      className="h-14 w-auto object-contain"
+                    />
+                    <p className="font-display text-xs font-bold leading-tight text-brand-navy">
+                      IIT Bombay
+                    </p>
+                    <p className="text-[9px] leading-snug text-brand-slate">Mumbai, Maharashtra</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1217,29 +1232,49 @@ export function ConferenceSite() {
                 ))}
               </div>
 
-              {/* Host institute card */}
+              {/* Host institutes card */}
               <div className="rounded-md border border-brand-line/50 bg-white p-6 sm:p-7 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:shadow-sm">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate/70">
-                  Host institute
+                  Host institutes
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-brand-navy/85">
-                  Indian Institute of Technology Kharagpur
-                  <br />
-                  Kharagpur, West Bengal, India — 721302
-                </p>
-                <a
-                  href="https://www.iitkgp.ac.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition-all duration-300 ease-out hover:text-brand-magenta hover:gap-2"
-                >
-                  www.iitkgp.ac.in
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </a>
+                <div className="mt-4 grid gap-5">
+                  <div>
+                    <p className="text-sm leading-relaxed text-brand-navy/85">
+                      Indian Institute of Technology Kharagpur
+                      <br />
+                      Kharagpur, West Bengal, India — 721302
+                    </p>
+                    <a
+                      href="https://www.iitkgp.ac.in/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition-all duration-300 ease-out hover:text-brand-magenta hover:gap-2"
+                    >
+                      www.iitkgp.ac.in
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="border-t border-brand-line/50 pt-5">
+                    <p className="text-sm leading-relaxed text-brand-navy/85">
+                      Indian Institute of Technology Bombay
+                      <br />
+                      Powai, Mumbai, Maharashtra, India — 400076
+                    </p>
+                    <a
+                      href="https://www.iitb.ac.in/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition-all duration-300 ease-out hover:text-brand-magenta hover:gap-2"
+                    >
+                      www.iitb.ac.in
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Right column: venue map — stretches to end where the host institute card ends */}
+            {/* Right column: venue map — stretches to end where the host institutes card ends */}
             <div className="flex flex-col h-full">
               <div className="flex flex-col h-full overflow-hidden rounded-md border border-brand-line/50 bg-brand-surface shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:shadow-md">
                 <div className="flex items-center justify-between gap-3 border-b border-brand-line/40 bg-white px-6 py-4.5 shrink-0">
@@ -1252,7 +1287,7 @@ export function ConferenceSite() {
                     </p>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Mumbai+Maharashtra"
+                    href="https://maps.google.com/?q=Indian+Institute+of+Technology+Bombay+Powai+Mumbai"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal/90 transition-colors hover:text-brand-teal hover:underline"
@@ -1263,8 +1298,8 @@ export function ConferenceSite() {
                 </div>
                 <div className="relative min-h-[360px] flex-1 w-full">
                   <iframe
-                    title="Google Map of Mumbai, Maharashtra"
-                    src="https://maps.google.com/maps?q=Mumbai%20Maharashtra&t=&z=11&ie=UTF8&iwloc=&output=embed"
+                    title="Google Map of Indian Institute of Technology Bombay, Powai, Mumbai"
+                    src="https://maps.google.com/maps?q=Indian%20Institute%20of%20Technology%20Bombay%2C%20Powai%2C%20Mumbai%20400076&t=&z=15&ie=UTF8&iwloc=&output=embed"
                     className="absolute inset-0 h-full w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
