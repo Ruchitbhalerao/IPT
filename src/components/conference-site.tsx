@@ -880,13 +880,13 @@ export function ConferenceSite() {
             The list is indicative, not exhaustive. Related contributions are welcome.
           </p>
 
-          <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-2 gap-3">
             {filteredTracks.map((track) => (
               <article
                 key={track.id}
-                className="group flex items-start gap-4 rounded-sm border border-brand-line bg-white p-5 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
+                className="group flex items-center gap-4 rounded-sm border border-brand-line bg-white p-5 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
               >
-                <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-brand-teal-soft text-xs font-bold text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-brand-teal-soft text-xs font-bold text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
                   {String(track.id).padStart(2, "0")}
                 </span>
                 <h3 className="flex-1 text-sm font-semibold leading-snug text-brand-navy">
@@ -895,25 +895,21 @@ export function ConferenceSite() {
                 <ArrowUpRight
                   size={16}
                   aria-hidden="true"
-                  className="mt-0.5 shrink-0 text-brand-line transition group-hover:text-brand-magenta"
+                  className="shrink-0 text-brand-line transition group-hover:text-brand-magenta"
                 />
               </article>
             ))}
 
             {showMoreCard ? (
-              <article className="col-span-full flex items-center gap-3.5 sm:gap-4 rounded-sm border border-dashed border-brand-magenta/40 bg-brand-magenta-soft p-4 sm:p-5 transition hover:border-brand-magenta/60">
+              <article className="group flex items-center gap-4 rounded-sm border border-dashed border-brand-magenta/40 bg-brand-magenta-soft p-5 transition hover:border-brand-magenta/60">
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-brand-magenta text-sm font-bold text-white">
                   +
                 </span>
-                <div className="flex flex-col sm:flex-row sm:items-center sm:gap-3">
-                  <h3 className="text-sm sm:text-base font-semibold leading-snug text-brand-magenta">
+                <div className="flex-1">
+                  <h3 className="text-sm font-semibold leading-snug text-brand-magenta">
                     &amp; much more…
                   </h3>
-                  <span
-                    className="hidden h-3.5 w-px bg-brand-magenta/30 sm:inline-block"
-                    aria-hidden="true"
-                  />
-                  <p className="text-xs sm:text-sm leading-relaxed text-brand-navy/70">
+                  <p className="mt-1 text-xs leading-relaxed text-brand-navy/70">
                     Cross-disciplinary submissions welcome.
                   </p>
                 </div>
