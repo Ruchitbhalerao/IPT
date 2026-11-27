@@ -7,6 +7,7 @@ import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 import {
   CONCEPT_NOTE,
+  CONFERENCE_VENUE,
   EMAIL,
   EXECUTIVE_EMAIL,
   contactPeople,
@@ -588,7 +589,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             Jubilee (August 18, 2025 – August 18, 2027).
           </p>
           <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
-            18–20 March 2027 · Mumbai, India
+            18–20 March 2027 · {CONFERENCE_VENUE}
           </p>
           <div className="mt-6">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">

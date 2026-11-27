@@ -30,6 +30,8 @@ import {
   CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_TAGLINE,
+  CONFERENCE_THEME,
+  CONFERENCE_VENUE,
   EMAIL,
   contactPeople,
   ctaPrimary,
@@ -101,29 +103,21 @@ const paperFormats = [
 ];
 
 const tracks = [
-  "Inclusive Innovation, Education and Societal Impact",
-  "Artificial Intelligence and Generative AI",
-  "DeepTech and Frontier Technologies",
-  "Innovation Ecosystems, Startups and Entrepreneurship",
-  "Technology Transfer and Commercialisation",
-  "IP Policy, Regulation and International Governance",
-  "Traditional Knowledge, Cultural Heritage and Community Rights",
-  "Copyright, Data, Trade Secrets and Digital Assets",
-  "Patent Law, Prosecution & Enforcement",
-  "Digital Transformation and Smart Technologies",
-  "Robotics, Autonomous Systems and Physical AI",
-  "Biotechnology, Healthcare and Life Sciences",
-  "Green Technologies and Sustainable Innovation",
-  "Standard Essential Patents, FRAND and Technology Standards",
-  "AI, Intellectual Property and Digital Governance",
+  "Contemporary Management Practices in the AI & Digital Era",
+  "Indian Knowledge Systems (IKS) & Indic Management",
+  "Technology Commercialization, IP Valuation & Venture Ecosystems",
+  "Innovation Ecosystems & R&D Management",
+  "IP Law, Policy, Governance & Emerging Technologies",
+  "Traditional Knowledge, Cultural Heritage & Inclusive Growth",
+  "Sustainable Technologies, Public Value and Innovation for Viksit Bharat",
 ].map((title, index) => ({ id: index + 1, title }));
 
 const milestones = [
-  { date: "12th November 2026", label: "First Call for Papers", status: "Active / Live" },
-  { date: "20th December 2026", label: "Abstract Submission Deadline" },
-  { date: "15th January 2027", label: "Notification of Acceptance" },
-  { date: "31st January 2027", label: "Full Paper Submission" },
-  { date: "18th to 20th March 2027", label: "Conference Dates" },
+  { date: "30th November 2026", label: "Announcement & Call for Papers", status: "Active / Live" },
+  { date: "30th December 2026", label: "Extended Abstract Submission" },
+  { date: "5th January 2027", label: "Start of Acceptance & Communication" },
+  { date: "31st January 2027", label: "Full Paper Submission Deadline" },
+  { date: "18th–20th March 2027", label: "MIPT Meet 2027" },
 ];
 
 const submissionResources = [
@@ -280,11 +274,8 @@ export function ConferenceSite() {
               <span className="h-px w-3 bg-brand-magenta" />
             </div>
 
-            <p className="mt-6 max-w-xl font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
-              Challenges and Opportunities in Emerging Technologies
-            </p>
-            <p className="mt-2 font-display text-lg font-semibold text-[#F5A9D6] sm:text-xl">
-              From Ideas to Impact
+            <p className="mt-6 max-w-xl font-display text-lg font-semibold leading-snug text-white sm:text-xl">
+              {CONFERENCE_THEME}
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
               Empowering Pioneers to Drive Deep Tech Innovation &amp; Technology Transfer.
@@ -301,7 +292,7 @@ export function ConferenceSite() {
                 <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
                   Venue
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-white">IIT Bombay, Mumbai, India</dd>
+                <dd className="mt-1 text-sm font-semibold text-white">{CONFERENCE_VENUE}</dd>
               </div>
             </dl>
 
@@ -340,7 +331,7 @@ export function ConferenceSite() {
 
               <div className="mt-6 text-center">
                 <p className="inline-flex items-center rounded-sm border border-brand-navy/10 bg-brand-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy/65">
-                  Mumbai, India
+                  {CONFERENCE_VENUE}
                 </p>
                 <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-brand-navy">
                   {CONFERENCE_DATES}
@@ -447,7 +438,7 @@ export function ConferenceSite() {
             index="02"
             label="About"
             title="Conference Overview"
-            description="Hosted by IIT Kharagpur at IIT Bombay, MIPT Meet 2027 is an international forum for researchers, practitioners, and policymakers working on management, innovation, intellectual property, and technology transfer for Viksit Bharat."
+            description="Hosted by IIT Kharagpur in Mumbai, Maharashtra, MIPT Meet 2027 is an international forum for researchers, practitioners, and policymakers working on management, innovation, intellectual property, and technology transfer for Viksit Bharat."
             titleId="about-title"
           />
 
@@ -480,7 +471,7 @@ export function ConferenceSite() {
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
                     Venue
                   </dt>
-                  <dd className="mt-1 font-semibold text-brand-navy">IIT Bombay, Mumbai, India</dd>
+                  <dd className="mt-1 font-semibold text-brand-navy">{CONFERENCE_VENUE}</dd>
                 </div>
               </dl>
             </article>
@@ -697,7 +688,7 @@ export function ConferenceSite() {
               index="03"
               label="Call for Papers"
               title="Research Themes and Submission Formats"
-              description="Original research papers, conceptual papers, case studies, policy analyses, and professional perspectives are invited across fifteen thematic tracks."
+              description="Original research papers, conceptual papers, case studies, policy analyses, and professional perspectives are invited across seven thematic tracks."
               titleId="cfp-title"
             />
             <div className="flex w-full flex-col gap-2 lg:w-80">
@@ -705,7 +696,7 @@ export function ConferenceSite() {
                 htmlFor="track-search"
                 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate"
               >
-                Search the 15 tracks
+                Search the 7 tracks
               </label>
               <div className="flex items-center gap-2 rounded-sm border border-brand-line bg-brand-surface px-4 py-2.5 transition focus-within:border-brand-teal focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-teal/10">
                 <Search size={17} className="shrink-0 text-brand-teal" aria-hidden="true" />
@@ -903,7 +894,11 @@ export function ConferenceSite() {
             </p>
           </div>
 
-          <div className="relative mt-12">
+          <p className="mt-10 w-fit rounded-sm border border-brand-magenta/50 bg-brand-magenta/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-brand-magenta-soft">
+            Mark your calendar on
+          </p>
+
+          <div className="relative mt-7">
             <span
               className="absolute top-2 bottom-2 left-1 w-px bg-white/15 lg:top-1 lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto"
               aria-hidden="true"
@@ -1163,7 +1158,7 @@ export function ConferenceSite() {
               </div>
             </div>
 
-            {/* Right column: IIT Bombay campus map — stretches to end where the host institute card ends */}
+            {/* Right column: venue map — stretches to end where the host institute card ends */}
             <div className="flex flex-col h-full">
               <div className="flex flex-col h-full overflow-hidden rounded-md border border-brand-line/50 bg-brand-surface shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:shadow-md">
                 <div className="flex items-center justify-between gap-3 border-b border-brand-line/40 bg-white px-6 py-4.5 shrink-0">
@@ -1172,11 +1167,11 @@ export function ConferenceSite() {
                       Conference venue
                     </p>
                     <p className="mt-1 text-sm font-semibold text-brand-navy/90">
-                      IIT Bombay campus
+                      {CONFERENCE_VENUE}
                     </p>
                   </div>
                   <a
-                    href="https://maps.google.com/?q=Indian+Institute+of+Technology+Bombay"
+                    href="https://maps.google.com/?q=Mumbai+Maharashtra"
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-semibold text-brand-teal/90 transition-colors hover:text-brand-teal hover:underline"
@@ -1187,8 +1182,8 @@ export function ConferenceSite() {
                 </div>
                 <div className="relative min-h-[360px] flex-1 w-full">
                   <iframe
-                    title="Google Map of IIT Bombay campus"
-                    src="https://maps.google.com/maps?q=Indian%20Institute%20of%20Technology%20Bombay&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    title="Google Map of Mumbai, Maharashtra"
+                    src="https://maps.google.com/maps?q=Mumbai%20Maharashtra&t=&z=11&ie=UTF8&iwloc=&output=embed"
                     className="absolute inset-0 h-full w-full border-0"
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"

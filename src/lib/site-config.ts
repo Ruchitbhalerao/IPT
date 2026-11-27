@@ -6,7 +6,10 @@ export const CONFERENCE_NAME_SHORT =
   "International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat";
 export const CONFERENCE_NAME = `${CONFERENCE_NAME_SHORT} (${CONFERENCE_BRAND})`;
 export const CONFERENCE_TAGLINE = "From Ideas to Impact";
+export const CONFERENCE_THEME =
+  "From Ideas to Impact: AI, Emerging Technologies, Management Practices, Indian Knowledge Systems, and IP Ecosystems for Viksit Bharat";
 export const CONFERENCE_DATES = "18–20 March 2027";
+export const CONFERENCE_VENUE = "Mumbai, Maharashtra";
 
 export const EMAIL = "iptmeet@gmail.com";
 export const CONCEPT_NOTE = "/downloads/ipt-meet-2027-concept-note.pdf";

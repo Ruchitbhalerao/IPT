@@ -11,7 +11,12 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { CONFERENCE_BRAND, CONFERENCE_NAME_SHORT } from "../lib/site-config";
+import {
+  CONFERENCE_BRAND,
+  CONFERENCE_NAME_SHORT,
+  CONFERENCE_THEME,
+  CONFERENCE_VENUE,
+} from "../lib/site-config";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -85,13 +90,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         name: "description",
-        content: `${CONFERENCE_NAME_SHORT} at IIT Bombay.`,
+        content: `${CONFERENCE_NAME_SHORT} in ${CONFERENCE_VENUE}.`,
       },
       { name: "author", content: "IIT Kharagpur" },
       { property: "og:title", content: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         property: "og:description",
-        content: `${CONFERENCE_NAME_SHORT}. From Ideas to Impact.`,
+        content: CONFERENCE_THEME,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
