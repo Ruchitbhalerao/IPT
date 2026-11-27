@@ -112,13 +112,63 @@ const tracks = [
   "Sustainable Technologies, Public Value and Innovation for Viksit Bharat",
 ].map((title, index) => ({ id: index + 1, title }));
 
-const milestones = [
-  { date: "30th November 2026", label: "Announcement & Call for Papers", status: "Active / Live" },
-  { date: "30th December 2026", label: "Extended Abstract Submission" },
-  { date: "5th January 2027", label: "Start of Acceptance & Communication" },
-  { date: "31st January 2027", label: "Full Paper Submission Deadline" },
-  { date: "18th–20th March 2027", label: "MIPT Meet 2027" },
+type MilestoneStatus = "complete" | "active" | "upcoming";
+
+type Milestone = {
+  date: string;
+  label: string;
+  /** Inclusive start of this phase, in the conference's timezone (IST). */
+  start: string;
+  /** Inclusive end of the final phase; earlier phases end when the next one starts. */
+  end?: string;
+};
+
+const milestones: Milestone[] = [
+  {
+    date: "30th November 2026",
+    label: "Announcement & Call for Papers",
+    start: "2026-11-30T00:00:00+05:30",
+  },
+  {
+    date: "30th December 2026",
+    label: "Extended Abstract Submission",
+    start: "2026-12-30T00:00:00+05:30",
+  },
+  {
+    date: "5th January 2027",
+    label: "Start of Acceptance & Communication",
+    start: "2027-01-05T00:00:00+05:30",
+  },
+  {
+    date: "31st January 2027",
+    label: "Full Paper Submission Deadline",
+    start: "2027-01-31T00:00:00+05:30",
+  },
+  {
+    date: "18th–20th March 2027",
+    label: "MIPT Meet 2027",
+    start: "2027-03-18T00:00:00+05:30",
+    end: "2027-03-20T23:59:59+05:30",
+  },
 ];
+
+function getMilestoneStatuses(now: Date): MilestoneStatus[] {
+  const time = now.getTime();
+
+  return milestones.map((milestone, index) => {
+    const start = new Date(milestone.start).getTime();
+    const next = milestones[index + 1];
+    const end = milestone.end
+      ? new Date(milestone.end).getTime()
+      : next
+        ? new Date(next.start).getTime()
+        : null;
+
+    if (time < start) return "upcoming";
+    if (end !== null && time >= end) return "complete";
+    return "active";
+  });
+}
 
 const submissionResources = [
   {
@@ -195,6 +245,83 @@ const leadershipGroups = [
     roles: ["Plenary Speakers", "Panel Discussants", "Workshop Leads", "Invited Paper Sessions"],
   },
 ];
+
+/* ------------------------------------------------------------------ timeline */
+
+function KeyDatesTimeline() {
+  const [now, setNow] = useState(() => new Date());
+
+  // Keep an open tab in sync as the conference moves from phase to phase.
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 60 * 60 * 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const statuses = useMemo(() => getMilestoneStatuses(now), [now]);
+  const hasStarted = statuses.some((status) => status !== "upcoming");
+
+  return (
+    <div className="relative mt-7">
+      <span
+        className="absolute top-2 bottom-2 left-1 w-px bg-white/15 lg:top-1 lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto"
+        aria-hidden="true"
+      />
+      <ol className="grid gap-9 lg:grid-cols-5 lg:gap-6">
+        {milestones.map((milestone, index) => {
+          const status = statuses[index];
+          const isLive = status === "active";
+          const isComplete = status === "complete";
+          const isNext = !hasStarted && index === 0;
+
+          return (
+            <li key={milestone.label} className="relative pl-8 lg:pl-0 lg:pr-5">
+              <span
+                className={cn(
+                  "absolute left-0 top-1 grid h-2 w-2 place-items-center rounded-sm border bg-brand-navy lg:static lg:mb-6",
+                  isLive
+                    ? "border-brand-magenta ring-4 ring-brand-magenta/25"
+                    : isComplete
+                      ? "border-brand-teal-soft bg-brand-teal-soft"
+                      : "border-white/40",
+                )}
+                aria-hidden="true"
+              >
+                {isLive ? <span className="h-1 w-1 rounded-full bg-brand-magenta" /> : null}
+              </span>
+
+              {isLive || isComplete || isNext ? (
+                <p
+                  className={cn(
+                    "mb-2 inline-flex items-center gap-2 rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]",
+                    isLive
+                      ? "bg-brand-magenta/15 text-brand-magenta-soft"
+                      : "bg-white/[0.06] text-white/50",
+                  )}
+                >
+                  <span
+                    className={cn(
+                      "h-1.5 w-1.5 rounded-full",
+                      isLive ? "bg-brand-magenta" : "bg-white/40",
+                    )}
+                    aria-hidden="true"
+                  />
+                  {isLive ? "Active / Live" : isComplete ? "Completed" : "Upcoming"}
+                </p>
+              ) : null}
+
+              <time className="block text-xs font-semibold uppercase tracking-[0.1em] text-brand-teal-soft">
+                {milestone.date}
+              </time>
+              <h3 className="mt-1.5 text-base font-semibold leading-snug text-white">
+                {milestone.label}
+              </h3>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
 
 /* --------------------------------------------------------------------- page */
 
@@ -898,49 +1025,7 @@ export function ConferenceSite() {
             Mark your calendar on
           </p>
 
-          <div className="relative mt-7">
-            <span
-              className="absolute top-2 bottom-2 left-1 w-px bg-white/15 lg:top-1 lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto"
-              aria-hidden="true"
-            />
-            <ol className="grid gap-9 lg:grid-cols-5 lg:gap-6">
-              {milestones.map((milestone, index) => {
-                const isLive = index === 0;
-                return (
-                  <li key={milestone.label} className="relative pl-8 lg:pl-0 lg:pr-5">
-                    <span
-                      className={cn(
-                        "absolute left-0 top-1 grid h-2 w-2 place-items-center rounded-sm border bg-brand-navy lg:static lg:mb-6",
-                        isLive
-                          ? "border-brand-magenta ring-4 ring-brand-magenta/25"
-                          : "border-white/40",
-                      )}
-                      aria-hidden="true"
-                    >
-                      {isLive ? <span className="h-1 w-1 rounded-full bg-brand-magenta" /> : null}
-                    </span>
-
-                    {milestone.status ? (
-                      <p className="mb-2 inline-flex items-center gap-2 rounded-sm bg-brand-magenta/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-magenta-soft">
-                        <span
-                          className="h-1.5 w-1.5 rounded-full bg-brand-magenta"
-                          aria-hidden="true"
-                        />
-                        {milestone.status}
-                      </p>
-                    ) : null}
-
-                    <time className="block text-xs font-semibold uppercase tracking-[0.1em] text-brand-teal-soft">
-                      {milestone.date}
-                    </time>
-                    <h3 className="mt-1.5 text-base font-semibold leading-snug text-white">
-                      {milestone.label}
-                    </h3>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+          <KeyDatesTimeline />
 
           <div className="mt-14 grid gap-8 rounded-sm border border-white/10 bg-white/[0.04] p-7 sm:p-9 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
             <div>
