@@ -1,4 +1,13 @@
 /** Shared conference content and links used by every route's chrome and page UI. */
+
+/** Official conference identity — shared by page UI, metadata and structured data. */
+export const CONFERENCE_BRAND = "MIPT Meet 2027";
+export const CONFERENCE_NAME_SHORT =
+  "International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat";
+export const CONFERENCE_NAME = `${CONFERENCE_NAME_SHORT} (${CONFERENCE_BRAND})`;
+export const CONFERENCE_TAGLINE = "From Ideas to Impact";
+export const CONFERENCE_DATES = "18–20 March 2027";
+
 export const EMAIL = "iptmeet@gmail.com";
 export const CONCEPT_NOTE = "/downloads/ipt-meet-2027-concept-note.pdf";
 export const BROCHURE_URL = "/DeepTech-Strategy-Commercialisation-Brochure.pdf";

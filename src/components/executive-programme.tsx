@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
+import miptAltLogo from "@/assets/mipt-meet-2027-logo-alt.webp";
 import { SectionHeading, SectionIndex, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import {
   Accordion,
@@ -131,7 +132,7 @@ const faqs = [
     id: "faq-17",
     question: "Do I have to pay the conference fees separately?",
     answer:
-      "No. The executive programme is inclusive of conference fees. The participant does not have to make any separate payment for attending the conference (IPT Meet 2027).",
+      "No. The executive programme is inclusive of conference fees. The participant does not have to make any separate payment for attending the conference (MIPT Meet 2027).",
   },
   {
     id: "faq-18",
@@ -208,7 +209,7 @@ const metadataPills = [
   "60 Hours (Blended Mode)",
   "15 Jan – 15 Aug 2027 (6 Months)",
   "Alternate Weekends",
-  "Includes IPT Meet 2027 Conference",
+  "Includes MIPT Meet 2027 Conference",
 ];
 
 /* --------------------------------------------------------------------- page */
@@ -307,6 +308,11 @@ export function ExecutiveProgramme() {
                 aria-hidden="true"
               />
               <div className="relative rounded-sm border border-white/15 bg-white p-7 text-brand-navy shadow-[0_40px_120px_-40px_rgba(5,8,30,0.8)] sm:p-8">
+                <img
+                  src={miptAltLogo}
+                  alt="MIPT Meet 2027 conference logo"
+                  className="mx-auto mb-6 h-auto w-full max-w-[15rem] object-contain"
+                />
                 <div className="flex items-center gap-3 border-b border-brand-line pb-5">
                   <img
                     src={iitJubilee}
@@ -351,7 +357,7 @@ export function ExecutiveProgramme() {
                   </p>
                   <p className="flex items-center gap-2.5 text-brand-slate">
                     <Check size={16} className="shrink-0 text-brand-teal" aria-hidden="true" />
-                    IPT Meet 2027 conference included
+                    MIPT Meet 2027 conference included
                   </p>
                 </div>
               </div>
@@ -367,7 +373,7 @@ export function ExecutiveProgramme() {
             index="02"
             label="Programme Overview"
             title="Programme Highlights, Schedule & Fees"
-            description="A blended executive development certificate programme built around structured learning, applied project work, industry mentorship, and included access to IPT Meet 2027."
+            description="A blended executive development certificate programme built around structured learning, applied project work, industry mentorship, and included access to MIPT Meet 2027."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -480,7 +486,7 @@ export function ExecutiveProgramme() {
               </article>
             </div>
             <p className="mt-5 max-w-3xl rounded-sm border border-brand-line bg-brand-surface px-5 py-4 text-sm leading-relaxed text-brand-slate">
-              <span className="font-semibold text-brand-navy">Note:</span> Inclusive of IPT Meet
+              <span className="font-semibold text-brand-navy">Note:</span> Inclusive of MIPT Meet
               2027 International Conference fees, workshop fees, and 06 study booklets (03 theory +
               03 practical).
             </p>

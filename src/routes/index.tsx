@@ -1,16 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ConferenceSite } from "@/components/conference-site";
+import {
+  CONFERENCE_BRAND,
+  CONFERENCE_DATES,
+  CONFERENCE_NAME,
+  CONFERENCE_NAME_SHORT,
+} from "@/lib/site-config";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "Event",
-  name: "IPT Meet 2027",
-  description:
-    "International Conference on Innovation, Intellectual Property & Technology Transfer",
-  startDate: "2027-02-25",
-  endDate: "2027-02-27",
+  name: CONFERENCE_NAME,
+  alternateName: CONFERENCE_BRAND,
+  description: CONFERENCE_NAME_SHORT,
+  startDate: "2027-03-18",
+  endDate: "2027-03-20",
   location: {
     "@type": "Place",
     name: "IIT Bombay",
@@ -31,17 +37,15 @@ const structuredData = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "IPT Meet 2027 | IIT Kharagpur" },
+      { title: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         name: "description",
-        content:
-          "Join IPT Meet 2027, the international conference on innovation, intellectual property, and technology transfer at IIT Bombay, 25–27 February 2027.",
+        content: `Join ${CONFERENCE_BRAND}, ${CONFERENCE_NAME_SHORT.toLowerCase()} at IIT Bombay, ${CONFERENCE_DATES}.`,
       },
-      { property: "og:title", content: "IPT Meet 2027 | IIT Kharagpur" },
+      { property: "og:title", content: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         property: "og:description",
-        content:
-          "Challenges and Opportunities in Emerging Technologies. From Ideas to Impact, 25–27 February 2027 at IIT Bombay.",
+        content: `From Ideas to Impact, ${CONFERENCE_DATES} at IIT Bombay.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -3,7 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUp, Download, Mail, Menu, X } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
-import iptLogo from "@/assets/ipt-meet-2027-logo.webp";
+import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 import {
   CONCEPT_NOTE,
@@ -124,8 +124,8 @@ export function BrandLockup({
   return (
     <span className={cn("flex items-center gap-3 transition-all duration-300 ease-out", className)}>
       <img
-        src={iptLogo}
-        alt="IPT Meet 2027 — From Ideas to Impact"
+        src={miptLogo}
+        alt="MIPT Meet 2027 — From Ideas to Impact"
         className={cn(
           "w-auto object-contain transition-all duration-300 ease-out",
           compact
@@ -381,7 +381,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             to="/"
             hash="home"
             className="flex shrink-0 items-center rounded-sm py-1"
-            aria-label="IPT Meet 2027 home"
+            aria-label="MIPT Meet 2027 home"
           >
             <BrandLockup compact={collapsed} />
           </Link>
@@ -420,7 +420,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               href="#home"
               onClick={() => setActiveId("home")}
               className="flex shrink-0 items-center rounded-sm py-1"
-              aria-label="IPT Meet 2027 home"
+              aria-label="MIPT Meet 2027 home"
             >
               <BrandLockup compact={collapsed} />
             </a>
@@ -429,7 +429,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               to="/"
               hash="home"
               className="flex shrink-0 items-center rounded-sm py-1"
-              aria-label="IPT Meet 2027 home"
+              aria-label="MIPT Meet 2027 home"
             >
               <BrandLockup compact={collapsed} />
             </Link>
@@ -483,7 +483,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
 
               <div className="mt-4 border-t border-brand-line pt-4">
                 <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
-                  Follow IPT Meet 2027
+                  Follow MIPT Meet 2027
                 </p>
                 <SocialIconLinks />
               </div>
@@ -518,7 +518,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                IPT Meet 2027 Concept Note
+                MIPT Meet 2027 Concept Note
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
                 Conference concept, themes, tracks, and contact details in one document.
@@ -572,8 +572,8 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
         <div>
           <div className="inline-flex items-center gap-4 rounded-sm bg-white px-4 py-3">
             <img
-              src={iptLogo}
-              alt="IPT Meet 2027"
+              src={miptLogo}
+              alt="MIPT Meet 2027"
               className="h-9 w-auto max-w-[8rem] object-contain"
             />
             <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
@@ -584,15 +584,15 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-            IPT Meet 2027 — From Ideas to Impact. Hosted by IIT Kharagpur, celebrating its Platinum
+            MIPT Meet 2027 — From Ideas to Impact. Hosted by IIT Kharagpur, celebrating its Platinum
             Jubilee (August 18, 2025 – August 18, 2027).
           </p>
           <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
-            25–27 February 2027 · Mumbai, India
+            18–20 March 2027 · Mumbai, India
           </p>
           <div className="mt-6">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              Follow IPT Meet 2027
+              Follow MIPT Meet 2027
             </p>
             <SocialIconLinks tone="dark" />
           </div>
@@ -709,7 +709,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
       <div className="border-t border-white/10">
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/50">
-            © 2026–2027 IPT Meet · Indian Institute of Technology Kharagpur. All rights reserved.
+            © 2026–2027 MIPT Meet · Indian Institute of Technology Kharagpur. All rights reserved.
           </p>
           {isHome ? (
             <a

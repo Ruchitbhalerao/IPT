@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { CONFERENCE_BRAND, CONFERENCE_NAME_SHORT } from "../lib/site-config";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -81,17 +82,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "IPT Meet 2027 | IIT Kharagpur" },
+      { title: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         name: "description",
-        content:
-          "The international conference on innovation, intellectual property, and technology transfer at IIT Bombay.",
+        content: `${CONFERENCE_NAME_SHORT} at IIT Bombay.`,
       },
       { name: "author", content: "IIT Kharagpur" },
-      { property: "og:title", content: "IPT Meet 2027 | IIT Kharagpur" },
+      { property: "og:title", content: `${CONFERENCE_BRAND} | IIT Kharagpur` },
       {
         property: "og:description",
-        content: "Challenges and Opportunities in Emerging Technologies. From Ideas to Impact.",
+        content: `${CONFERENCE_NAME_SHORT}. From Ideas to Impact.`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

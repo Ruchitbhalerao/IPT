@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
-import iptLogo from "@/assets/ipt-meet-2027-logo.webp";
+import miptBadge from "@/assets/mipt-meet-2027-badge.webp";
+import miptFullLogo from "@/assets/mipt-meet-2027-full-logo.webp";
 import {
   SectionHeading,
   SectionIndex,
@@ -24,7 +25,15 @@ import {
   SocialPillLinks,
 } from "@/components/site-chrome";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { BROCHURE_URL, EMAIL, contactPeople, ctaPrimary } from "@/lib/site-config";
+import {
+  BROCHURE_URL,
+  CONFERENCE_DATES,
+  CONFERENCE_NAME_SHORT,
+  CONFERENCE_TAGLINE,
+  EMAIL,
+  contactPeople,
+  ctaPrimary,
+} from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ content */
@@ -114,7 +123,7 @@ const milestones = [
   { date: "20th December 2026", label: "Abstract Submission Deadline" },
   { date: "15th January 2027", label: "Notification of Acceptance" },
   { date: "31st January 2027", label: "Full Paper Submission" },
-  { date: "25th to 27th February 2027", label: "Conference Dates" },
+  { date: "18th to 20th March 2027", label: "Conference Dates" },
 ];
 
 const submissionResources = [
@@ -256,15 +265,14 @@ export function ConferenceSite() {
         <div className="shell relative grid items-center gap-14 py-14 sm:py-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:py-24">
           <div>
             <h1 className="font-display text-[3rem] font-extrabold leading-[0.92] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
-              IPT Meet{" "}
+              MIPT Meet{" "}
               <span className="bg-gradient-to-br from-[#FFD6EE] via-[#F585C9] to-[#B82E8D] bg-clip-text text-transparent">
                 2027
               </span>
             </h1>
 
             <p className="mt-6 max-w-xl font-display text-base font-semibold leading-snug text-white/85 sm:text-lg">
-              International Conference on Innovation, Intellectual Property &amp; Technology
-              Transfer
+              {CONFERENCE_NAME_SHORT}
             </p>
 
             <div className="mt-7 flex items-center gap-1.5" aria-hidden="true">
@@ -287,7 +295,7 @@ export function ConferenceSite() {
                 <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
                   Dates
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-white">25–27 February 2027</dd>
+                <dd className="mt-1 text-sm font-semibold text-white">{CONFERENCE_DATES}</dd>
               </div>
               <div className="border-l-2 border-brand-magenta pl-3.5">
                 <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
@@ -323,9 +331,9 @@ export function ConferenceSite() {
 
             <div className="relative rounded-sm border border-white/15 bg-white p-6 shadow-[0_40px_120px_-40px_rgba(5,8,30,0.8)] sm:p-8">
               <img
-                src={iptLogo}
-                alt="IPT Meet 2027 — From Ideas to Impact"
-                className="mx-auto h-auto w-full max-w-[19rem] object-contain"
+                src={miptFullLogo}
+                alt="MIPT Meet 2027 — International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat"
+                className="mx-auto h-auto w-full object-contain"
               />
 
               <div className="mt-8 border-t border-brand-line" aria-hidden="true" />
@@ -335,7 +343,7 @@ export function ConferenceSite() {
                   Mumbai, India
                 </p>
                 <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-brand-navy">
-                  25–27 February 2027
+                  {CONFERENCE_DATES}
                 </p>
                 <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-slate">
                   International Conference
@@ -439,20 +447,20 @@ export function ConferenceSite() {
             index="02"
             label="About"
             title="Conference Overview"
-            description="Hosted by IIT Kharagpur at IIT Bombay, IPT Meet 2027 is an international forum for researchers, practitioners, and policymakers working on intellectual property, innovation, and technology transfer."
+            description="Hosted by IIT Kharagpur at IIT Bombay, MIPT Meet 2027 is an international forum for researchers, practitioners, and policymakers working on management, innovation, intellectual property, and technology transfer for Viksit Bharat."
             titleId="about-title"
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
             <article className="flex flex-col rounded-sm border border-brand-line bg-white p-7 sm:p-9">
               <span className="w-fit rounded-sm bg-brand-magenta-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-magenta">
-                About IPT Meet 2027
+                About MIPT Meet 2027
               </span>
               <h3 className="mt-5 text-2xl font-bold tracking-tight text-brand-navy">
                 A multidisciplinary platform for the innovation economy
               </h3>
               <p className="mt-4 text-base leading-relaxed text-brand-slate">
-                IPT Meet 2027 unites researchers, academicians, industry leaders, policymakers,
+                MIPT Meet 2027 unites researchers, academicians, industry leaders, policymakers,
                 patent agents, legal practitioners, entrepreneurs, and students to deliberate on
                 emerging technologies, intellectual property, innovation, and technology transfer.
               </p>
@@ -466,7 +474,7 @@ export function ConferenceSite() {
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
                     Dates
                   </dt>
-                  <dd className="mt-1 font-semibold text-brand-navy">25–27 Feb 2027</dd>
+                  <dd className="mt-1 font-semibold text-brand-navy">{CONFERENCE_DATES}</dd>
                 </div>
                 <div>
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
@@ -511,6 +519,29 @@ export function ConferenceSite() {
                 </a>
               </div>
             </article>
+          </div>
+
+          {/* official conference badge */}
+          <div className="mt-10 grid items-center gap-8 rounded-sm border border-brand-line bg-white p-7 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-12 sm:p-9">
+            <img
+              src={miptBadge}
+              alt="Official MIPT Meet 2027 conference badge — 18–20 March 2027, From Ideas to Impact"
+              className="mx-auto h-auto w-full max-w-[16rem] object-contain"
+            />
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
+                Official conference identity
+              </p>
+              <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+                MIPT Meet 2027
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-brand-slate">
+                {CONFERENCE_NAME_SHORT}
+              </p>
+              <p className="mt-4 text-sm font-semibold text-brand-magenta">
+                {CONFERENCE_DATES} · {CONFERENCE_TAGLINE}
+              </p>
+            </div>
           </div>
 
           <div className="mt-14">
@@ -579,7 +610,7 @@ export function ConferenceSite() {
                 </h2>
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
                   A 60-hour blended executive development certificate programme — from innovation
-                  and IP governance to technology transfer and market leadership. Includes IPT Meet
+                  and IP governance to technology transfer and market leadership. Includes MIPT Meet
                   2027 conference access.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-2">
@@ -633,7 +664,7 @@ export function ConferenceSite() {
                   </p>
                   <p className="flex items-center justify-between gap-4">
                     <span className="text-brand-slate">Conference</span>
-                    <span className="font-semibold">IPT Meet 2027 included</span>
+                    <span className="font-semibold">MIPT Meet 2027 included</span>
                   </p>
                 </div>
                 <div className="mt-6 flex items-center gap-3 border-t border-brand-line pt-5">
@@ -862,7 +893,7 @@ export function ConferenceSite() {
               index="04"
               label="Dates & Registration"
               title="Key Dates and Deadlines"
-              description="Submission deadlines, acceptance notification, and conference dates for IPT Meet 2027."
+              description="Submission deadlines, acceptance notification, and conference dates for MIPT Meet 2027."
               tone="dark"
               titleId="dates-title"
             />
@@ -923,7 +954,7 @@ export function ConferenceSite() {
                 Registration Information
               </h3>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/65">
-                IPT Meet 2027 welcomes delegates from academia, industry, government, and practice.
+                MIPT Meet 2027 welcomes delegates from academia, industry, government, and practice.
                 Fee tiers and categories will be published with the official conference brochure.
               </p>
             </div>
@@ -1173,7 +1204,7 @@ export function ConferenceSite() {
                 Official Social Channels
               </p>
               <p className="mt-2 text-sm leading-relaxed text-brand-slate">
-                Follow IPT Meet 2027 for conference updates and announcements.
+                Follow MIPT Meet 2027 for conference updates and announcements.
               </p>
               <SocialPillLinks className="mt-5" />
             </div>
