@@ -5,13 +5,13 @@ import { ExecutiveProgramme } from "@/components/executive-programme";
 export const Route = createFileRoute("/executive-programme")({
   head: () => ({
     meta: [
-      { title: "Executive Programme & FAQs | MIPT Meet 2027" },
+      { title: "Executive Programme | MIPT Meet 2027" },
       {
         name: "description",
         content:
-          "IIT Kharagpur Executive Programme in DeepTech Strategy & Commercialisation — a 60-hour blended executive development certificate programme with FAQs, schedule, fees, and application steps",
+          "IIT Kharagpur Executive Programme in DeepTech Strategy & Commercialisation — a 60-hour blended executive development certificate programme with schedule, fees, and application steps",
       },
-      { property: "og:title", content: "Executive Programme & FAQs | MIPT Meet 2027" },
+      { property: "og:title", content: "Executive Programme | MIPT Meet 2027" },
       {
         property: "og:description",
         content:

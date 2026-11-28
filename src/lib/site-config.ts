@@ -35,14 +35,14 @@ export const contactPeople: ContactPerson[] = [
     institute: "IIT Bombay",
   },
   {
-    name: "Dr Ranjit Kumar Das",
-    role: "Co-Convener",
-    institute: "IIT Bombay",
-  },
-  {
     name: "Prof Gouri Gargate",
     role: "Co-Convener",
     institute: "IIT Kharagpur",
+  },
+  {
+    name: "Dr Ranjit Kumar Das",
+    role: "Co-Convener",
+    institute: "IIT Bombay",
   },
 ];
 
@@ -64,7 +64,6 @@ export const navItems: NavItem[] = [
   { label: "Conveners", href: "#conveners", id: "conveners" },
   { label: "Contact Us", href: "#contact", id: "contact" },
   { label: "Executive Programme", to: "/executive-programme", id: "executive" },
-  { label: "FAQs", to: "/executive-programme", hash: "faqs", id: "faqs" },
 ];
 
 export const sectionIds = ["home", "about", "cfp", "dates-registration", "conveners", "contact"];

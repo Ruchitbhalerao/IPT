@@ -3,7 +3,7 @@
 Source for the official conference website of **MIPT Meet 2027**: a single-page
 conference site with an anchored navigation menu, downloadable brochure and
 concept note, searchable paper tracks, convener information, registration
-dates, contacts, and a separate Executive Programme page with FAQs.
+dates, contacts, and a separate Executive Programme page.
 
 ## Conference at a glance
 
@@ -58,21 +58,21 @@ Open the local URL printed by Vite (by default `http://localhost:3000`).
 | File                                 | URL                    | Purpose                                           |
 | ------------------------------------ | ---------------------- | ------------------------------------------------- |
 | `src/routes/index.tsx`               | `/`                    | Main conference page, metadata, and Event JSON-LD |
-| `src/routes/executive-programme.tsx` | `/executive-programme` | Executive Programme details and FAQs              |
+| `src/routes/executive-programme.tsx` | `/executive-programme` | Executive Programme details                       |
 | `src/routes/__root.tsx`              | —                      | Root document shell shared by both routes         |
 
 TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it by hand.
 
 ## What's on the site
 
-- Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Conveners, Contact Us, Executive Programme, and FAQs
+- Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Conveners, Contact Us, and Executive Programme
 - Brochure PDF in a dialog, plus a direct concept-note download
 - Scopus indexed proceeding and special issue publication highlights, eight conference highlights
 - Searchable conference themes and five submission categories
 - Important dates and registration fees (INR, excluding 18% GST)
 - Convener / Co-Convener cards with email links, plus secretariat contacts, official email copy-to-clipboard, and social links
 - Mobile navigation drawer and responsive layouts
-- Executive Programme page with schedule, fees, application steps, and FAQ accordion
+- Executive Programme page with schedule, fees, and application steps
 - SEO metadata and `schema.org/Event` structured data
 
 ## Project structure

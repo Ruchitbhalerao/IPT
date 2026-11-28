@@ -1,6 +1,6 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUp, Download, Mail, Menu, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Download, Menu, X } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
@@ -10,8 +10,6 @@ import {
   CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_VENUE,
-  EMAIL,
-  EXECUTIVE_EMAIL,
   JUBILEE_NOTE,
   contactPeople,
   ctaPrimary,
@@ -647,15 +645,6 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
                 </Link>
               </li>
               <li>
-                <Link
-                  to="/executive-programme"
-                  hash="faqs"
-                  className="text-sm text-white/70 transition hover:text-white"
-                >
-                  FAQs
-                </Link>
-              </li>
-              <li>
                 <a
                   href={CONCEPT_NOTE}
                   download
@@ -674,39 +663,11 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             Contact
           </h2>
           <ul className="mt-4 space-y-3 text-sm text-white/70">
-            <li>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-start gap-2 break-all transition hover:text-white"
-              >
-                <Mail size={15} className="mt-1 shrink-0 text-brand-teal-soft" aria-hidden="true" />
-                {EMAIL}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`mailto:${EXECUTIVE_EMAIL}`}
-                className="inline-flex items-start gap-2 break-all transition hover:text-white"
-              >
-                <Mail size={15} className="mt-1 shrink-0 text-brand-teal-soft" aria-hidden="true" />
-                {EXECUTIVE_EMAIL}
-              </a>
-            </li>
             {contactPeople.map((person) => (
               <li key={person.name}>
                 {person.name} ({person.role})
               </li>
             ))}
-            <li className="text-sm text-white/70">
-              <a
-                href="https://www.iitkgp.ac.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="transition hover:text-white"
-              >
-                www.iitkgp.ac.in
-              </a>
-            </li>
           </ul>
         </div>
       </div>

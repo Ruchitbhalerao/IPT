@@ -38,8 +38,16 @@ import { cn } from "@/lib/utils";
 /** Details shown in the Connect With Us section. */
 const CONTACT_EMAIL = "iptmeet@gmail.com";
 const secretariatContacts = [
-  { name: "Ms R Chameli", phone: "+91-9566038945", tel: "tel:+919566038945" },
-  { name: "Ms Rishika Seal", phone: "+91-8897719214", tel: "tel:+918897719214" },
+  {
+    name: "Ms R Chameli",
+    email: "chameli.24@kgpian.iitkgp.ac.in",
+    mailto: "mailto:chameli.24@kgpian.iitkgp.ac.in",
+  },
+  {
+    name: "Ms Rishika Seal",
+    email: "rishikaseal@kgpian.iitkgp.ac.in",
+    mailto: "mailto:rishikaseal@kgpian.iitkgp.ac.in",
+  },
 ];
 
 const journey = [
@@ -190,16 +198,16 @@ const submissionResources = [
 const registrationFees = [
   {
     category: "Industry & IP Professionals including Trademark and Patent Agents",
-    amount: "4,500.00",
+    amount: "5,000.00",
   },
-  { category: "Faculty", amount: "3,500.00" },
-  { category: "Research Scholar (National & International)", amount: "2,000.00" },
+  { category: "Faculty", amount: "4,000.00" },
+  { category: "Research Scholar (National & International)", amount: "2,400.00" },
   {
     category: "PG & UG Students (MBA, Law, Policy, Humanities, Science & Technology)",
-    amount: "1,500.00",
+    amount: "1,800.00",
   },
-  { category: "International Faculty & Industry, IP Professionals", amount: "5,000.00" },
-  { category: "Workshop Registration", amount: "800.00" },
+  { category: "International Faculty & Industry, IP Professionals", amount: "5,900.00" },
+  { category: "Workshop Registration", amount: "950.00" },
 ];
 
 /* ------------------------------------------------------------------ timeline */
@@ -903,7 +911,7 @@ export function ConferenceSite() {
             <div className="rounded-sm border border-white/15 bg-brand-navy-deep/60 p-6">
               <div className="border-b border-white/10 pb-3">
                 <p className="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal-soft/80">
-                  Registration Fees (INR) excluding 18% GST
+                  Registration Fees (INR) including 18% GST
                 </p>
               </div>
               <table className="mt-4 w-full border-collapse text-left text-xs">
@@ -1046,7 +1054,7 @@ export function ConferenceSite() {
                 {secretariatContacts.map((person) => (
                   <a
                     key={person.name}
-                    href={person.tel}
+                    href={person.mailto}
                     className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
@@ -1056,7 +1064,7 @@ export function ConferenceSite() {
                       {person.name}
                     </span>
                     <span className="mt-1.5 block text-sm text-brand-slate/70 transition-colors group-hover:text-brand-magenta">
-                      {person.phone}
+                      {person.email}
                     </span>
                   </a>
                 ))}
