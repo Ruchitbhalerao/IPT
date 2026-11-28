@@ -161,7 +161,7 @@ const faqs = [
   {
     id: "faq-22",
     question: "I have more doubts, where do I contact?",
-    answer: `Contact the dedicated executive programme team via email at ${EXECUTIVE_EMAIL} or ${PROGRAMME_EMAIL}, or call Ms. R. Chameli (+91-9566038945) or Ms. Rishika Seal (+91-8897719214).`,
+    answer: `Contact the executive programme team via email at ${EXECUTIVE_EMAIL} or ${PROGRAMME_EMAIL}. For conference enquiries, contact the conveners listed on the conference website.`,
   },
 ];
 
@@ -744,16 +744,21 @@ export function ExecutiveProgramme() {
                 {contactPeople.map((person) => (
                   <a
                     key={person.name}
-                    href={person.href}
+                    href={`mailto:${person.email}`}
                     className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
-                      Programme Secretariat
+                      {person.role}
                     </span>
                     <span className="mt-2 block text-sm font-semibold leading-tight text-brand-navy/90">
                       {person.name}
                     </span>
-                    <span className="mt-1.5 block text-sm text-brand-slate/70">{person.phone}</span>
+                    <span className="mt-1.5 block text-xs text-brand-slate/70">
+                      {person.institute}
+                    </span>
+                    <span className="mt-2 block break-all text-sm text-brand-magenta/90">
+                      {person.email}
+                    </span>
                   </a>
                 ))}
               </div>

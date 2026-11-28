@@ -3,24 +3,53 @@
 /** Official conference identity — shared by page UI, metadata and structured data. */
 export const CONFERENCE_BRAND = "MIPT Meet 2027";
 export const CONFERENCE_NAME_SHORT =
-  "International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat";
+  "International Conference on Management, Innovation, Intellectual Property, and Technology Transfer for Viksit Bharat";
 export const CONFERENCE_NAME = `${CONFERENCE_NAME_SHORT} (${CONFERENCE_BRAND})`;
-export const CONFERENCE_TAGLINE = "From Ideas to Impact";
 export const CONFERENCE_THEME =
-  "From Ideas to Impact: AI, Emerging Technologies, Management Practices, Indian Knowledge Systems, and IP Ecosystems for Viksit Bharat";
-export const CONFERENCE_DATES = "18–20 March 2027";
-export const CONFERENCE_VENUE = "Mumbai, Maharashtra";
+  "An international forum on management, innovation, intellectual property, and technology transfer for Viksit Bharat.";
+export const CONFERENCE_THEMES_INTRO =
+  "Themes are indicative and any submissions related to Management, Innovations, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology are welcome.";
+export const CONFERENCE_DATES = "18th–20th March, 2027";
+export const CONFERENCE_VENUE = "IIT Bombay";
+export const ORGANISING_INSTITUTIONS =
+  "Indian Institute of Technology Bombay (IIT Bombay) & Indian Institute of Technology Kharagpur (IIT Kharagpur)";
+export const JUBILEE_NOTE =
+  "Celebrating IIT Kharagpur Platinum Jubilee (August 18, 2025 – August 18, 2027)";
 
-export const EMAIL = "iptmeet@gmail.com";
+export const EMAIL = "varadraj@som.iitb.ac.in";
 export const CONCEPT_NOTE = "/downloads/ipt-meet-2027-concept-note.pdf";
 export const BROCHURE_URL = "/DeepTech-Strategy-Commercialisation-Brochure.pdf";
 export const ERP_URL = "https://erp.iitkgp.ac.in/CEP/courses.htm";
 export const EXECUTIVE_EMAIL = "iitexecutiveprogramme@gmail.com";
 export const PROGRAMME_EMAIL = "gouri@rgsoipl.iitkgp.ac.in";
 
-export const contactPeople = [
-  { name: "Ms. R. Chameli", phone: "+91-9566038945", href: "tel:+919566038945" },
-  { name: "Ms. Rishika Seal", phone: "+91-8897719214", href: "tel:+918897719214" },
+export type ContactPerson = {
+  name: string;
+  role: string;
+  institute: string;
+  email: string;
+};
+
+/** Conveners and their official contact addresses from the conference flyer. */
+export const contactPeople: ContactPerson[] = [
+  {
+    name: "Prof. Varadraj Bapat",
+    role: "Convener",
+    institute: "IIT Bombay",
+    email: "varadraj@som.iitb.ac.in",
+  },
+  {
+    name: "Dr. Ranjit Das",
+    role: "Co-Convener",
+    institute: "IIT Bombay",
+    email: "drrkdas@iitb.ac.in",
+  },
+  {
+    name: "Prof. Gouri Gargate",
+    role: "Co-Convener",
+    institute: "IIT Kharagpur",
+    email: "gouri@rgsoipl.iitkgp.ac.in",
+  },
 ];
 
 export type NavItem = {

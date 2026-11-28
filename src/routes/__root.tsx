@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import {
   CONFERENCE_BRAND,
+  CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_THEME,
   CONFERENCE_VENUE,
@@ -87,13 +88,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${CONFERENCE_BRAND} | IIT Kharagpur` },
+      { title: `${CONFERENCE_BRAND} | IIT Bombay & IIT Kharagpur` },
       {
         name: "description",
-        content: `${CONFERENCE_NAME_SHORT} in ${CONFERENCE_VENUE}.`,
+        content: `${CONFERENCE_NAME_SHORT}, ${CONFERENCE_DATES}, at ${CONFERENCE_VENUE}.`,
       },
-      { name: "author", content: "IIT Kharagpur" },
-      { property: "og:title", content: `${CONFERENCE_BRAND} | IIT Kharagpur` },
+      { name: "author", content: "IIT Bombay & IIT Kharagpur" },
+      {
+        property: "og:title",
+        content: `${CONFERENCE_BRAND} | IIT Bombay & IIT Kharagpur`,
+      },
       {
         property: "og:description",
         content: CONFERENCE_THEME,

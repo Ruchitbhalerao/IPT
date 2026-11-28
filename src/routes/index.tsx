@@ -29,23 +29,33 @@ const structuredData = {
       addressCountry: "IN",
     },
   },
-  organizer: {
-    "@type": "CollegeOrUniversity",
-    name: "Indian Institute of Technology Kharagpur",
-    url: "https://www.iitkgp.ac.in/",
-  },
+  organizer: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Indian Institute of Technology Bombay",
+      url: "https://www.iitb.ac.in/",
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Indian Institute of Technology Kharagpur",
+      url: "https://www.iitkgp.ac.in/",
+    },
+  ],
   sameAs: SOCIAL_LINKS.map((link) => link.url),
 };
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${CONFERENCE_BRAND} | IIT Kharagpur` },
+      { title: `${CONFERENCE_BRAND} | IIT Bombay & IIT Kharagpur` },
       {
         name: "description",
         content: `Join ${CONFERENCE_BRAND}, ${CONFERENCE_NAME_SHORT.toLowerCase()} in ${CONFERENCE_VENUE}, ${CONFERENCE_DATES}.`,
       },
-      { property: "og:title", content: `${CONFERENCE_BRAND} | IIT Kharagpur` },
+      {
+        property: "og:title",
+        content: `${CONFERENCE_BRAND} | IIT Bombay & IIT Kharagpur`,
+      },
       {
         property: "og:description",
         content: `${CONFERENCE_THEME}. ${CONFERENCE_DATES} in ${CONFERENCE_VENUE}.`,

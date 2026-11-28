@@ -7,14 +7,14 @@ dates, contacts, and a separate Executive Programme page with FAQs.
 
 ## Conference at a glance
 
-| | |
-| --- | --- |
-| **Event** | International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat (MIPT Meet 2027) |
-| **Theme** | From Ideas to Impact: AI, Emerging Technologies, Management Practices, Indian Knowledge Systems, and IP Ecosystems for Viksit Bharat |
-| **Dates** | 18–20 March 2027 |
-| **Venue** | Mumbai, Maharashtra, India |
-| **Organiser** | Indian Institute of Technology Kharagpur |
-| **Contact** | iptmeet@gmail.com |
+|                |                                                                                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Event**      | International Conference on Management, Innovation, Intellectual Property, and Technology Transfer for Viksit Bharat (MIPT Meet 2027)                                                         |
+| **Themes**     | Management, Innovation, Intellectual Property, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology for Viksit Bharat                                        |
+| **Dates**      | 18th–20th March, 2027                                                                                                                                                                         |
+| **Venue**      | IIT Bombay, Mumbai, Maharashtra, India                                                                                                                                                        |
+| **Organisers** | Indian Institute of Technology Bombay (IIT Bombay) & Indian Institute of Technology Kharagpur (IIT Kharagpur), celebrating IIT Kharagpur Platinum Jubilee (August 18, 2025 – August 18, 2027) |
+| **Contact**    | varadraj@som.iitb.ac.in                                                                                                                                                                       |
 
 ## Tech stack
 
@@ -42,24 +42,24 @@ Open the local URL printed by Vite (by default `http://localhost:3000`).
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Start the Vite dev server |
-| `bun run build` | Production build (TanStack Start + Nitro, output in `.output/`) |
-| `bun run build:dev` | Production build in development mode |
-| `bun run preview` | Preview the production build locally |
-| `bun run lint` | Run ESLint |
-| `bun run format` | Format the project with Prettier |
-| `bun run test` | Run the Vitest suite once |
-| `bun run test:watch` | Run Vitest in watch mode |
+| Command              | What it does                                                    |
+| -------------------- | --------------------------------------------------------------- |
+| `bun run dev`        | Start the Vite dev server                                       |
+| `bun run build`      | Production build (TanStack Start + Nitro, output in `.output/`) |
+| `bun run build:dev`  | Production build in development mode                            |
+| `bun run preview`    | Preview the production build locally                            |
+| `bun run lint`       | Run ESLint                                                      |
+| `bun run format`     | Format the project with Prettier                                |
+| `bun run test`       | Run the Vitest suite once                                       |
+| `bun run test:watch` | Run Vitest in watch mode                                        |
 
 ## Routes
 
-| File | URL | Purpose |
-| --- | --- | --- |
-| `src/routes/index.tsx` | `/` | Main conference page, metadata, and Event JSON-LD |
-| `src/routes/executive-programme.tsx` | `/executive-programme` | Executive Programme details and FAQs |
-| `src/routes/__root.tsx` | — | Root document shell shared by both routes |
+| File                                 | URL                    | Purpose                                           |
+| ------------------------------------ | ---------------------- | ------------------------------------------------- |
+| `src/routes/index.tsx`               | `/`                    | Main conference page, metadata, and Event JSON-LD |
+| `src/routes/executive-programme.tsx` | `/executive-programme` | Executive Programme details and FAQs              |
+| `src/routes/__root.tsx`              | —                      | Root document shell shared by both routes         |
 
 TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it by hand.
 
@@ -67,9 +67,10 @@ TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it 
 
 - Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Leadership, Contact Us, Executive Programme, and FAQs
 - Brochure PDF in a dialog, plus a direct concept-note download
-- Searchable conference tracks and paper formats
-- Important dates and registration timeline
-- Leadership tabs, contact cards with copy-to-clipboard email, and social links
+- Scopus indexed proceeding and special issue publication highlights, eight conference highlights
+- Searchable conference themes and five submission categories
+- Important dates and registration fees (INR, excluding 18% GST)
+- Conference Chair / Co-Chairs tabs, convener contact cards with copy-to-clipboard email, and social links
 - Mobile navigation drawer and responsive layouts
 - Executive Programme page with schedule, fees, application steps, and FAQ accordion
 - SEO metadata and `schema.org/Event` structured data

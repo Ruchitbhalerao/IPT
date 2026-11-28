@@ -7,9 +7,13 @@ import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 import {
   CONCEPT_NOTE,
+  CONFERENCE_DATES,
+  CONFERENCE_NAME_SHORT,
   CONFERENCE_VENUE,
   EMAIL,
   EXECUTIVE_EMAIL,
+  JUBILEE_NOTE,
+  ORGANISING_INSTITUTIONS,
   contactPeople,
   ctaPrimary,
   navItems,
@@ -126,7 +130,7 @@ export function BrandLockup({
     <span className={cn("flex items-center gap-3 transition-all duration-300 ease-out", className)}>
       <img
         src={miptLogo}
-        alt="MIPT Meet 2027 — From Ideas to Impact"
+        alt="MIPT Meet 2027"
         className={cn(
           "w-auto object-contain transition-all duration-300 ease-out",
           compact
@@ -502,11 +506,11 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             </p>
             <DialogHeader className="mt-2 space-y-2 text-left">
               <DialogTitle className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Two documents, one conference
+                Official conference details
               </DialogTitle>
               <DialogDescription className="text-sm leading-relaxed text-white/70">
-                The Concept Note is ready for immediate download. The full Official Conference
-                Brochure — with paper templates and registration links — is forthcoming.
+                Download the Concept Note below, or explore the full programme, themes, important
+                dates, registration fees, leadership, and contacts on this website.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -522,7 +526,8 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 MIPT Meet 2027 Concept Note
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
-                Conference concept, themes, tracks, and contact details in one document.
+                Conference concept, themes, submission details, and contact information in one
+                document.
               </p>
               <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
                 <Download size={16} aria-hidden="true" />
@@ -533,15 +538,16 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             <div className="rounded-sm border border-dashed border-brand-line bg-brand-surface p-5">
               <div className="flex items-center justify-between">
                 <span className="rounded-sm bg-brand-magenta-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-magenta">
-                  Forthcoming
+                  On this page
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                Official Conference Brochure
+                Latest conference flyer details
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
-                Paper templates, submission guidelines, registration fee tiers, and the submission
-                portal will be published here as soon as they are released.
+                Publications, eight conference highlights, seven themes, important dates, submission
+                guidelines, registration fees, and conference leadership are all covered on this
+                website.
               </p>
             </div>
           </div>
@@ -585,11 +591,10 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-            MIPT Meet 2027 — From Ideas to Impact. Hosted by IIT Kharagpur, celebrating its Platinum
-            Jubilee (August 18, 2025 – August 18, 2027).
+            {CONFERENCE_NAME_SHORT}. Organised by {ORGANISING_INSTITUTIONS}. {JUBILEE_NOTE}.
           </p>
           <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
-            18–20 March 2027 · {CONFERENCE_VENUE}
+            {CONFERENCE_DATES} · {CONFERENCE_VENUE}
           </p>
           <div className="mt-6">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
@@ -684,11 +689,16 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             {contactPeople.map((person) => (
               <li key={person.name}>
                 <a
-                  href={person.href}
-                  className="inline-flex items-start gap-2 transition hover:text-white"
+                  href={`mailto:${person.email}`}
+                  className="inline-flex items-start gap-2 break-all transition hover:text-white"
                 >
+                  <Mail
+                    size={15}
+                    className="mt-1 shrink-0 text-brand-teal-soft"
+                    aria-hidden="true"
+                  />
                   <span>
-                    {person.name} · {person.phone}
+                    {person.name} ({person.role}) · {person.email}
                   </span>
                 </a>
               </li>
@@ -710,7 +720,8 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
       <div className="border-t border-white/10">
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/50">
-            © 2026–2027 MIPT Meet · Indian Institute of Technology Kharagpur. All rights reserved.
+            © 2026–2027 MIPT Meet · Indian Institute of Technology Bombay & Indian Institute of
+            Technology Kharagpur. All rights reserved.
           </p>
           {isHome ? (
             <a
