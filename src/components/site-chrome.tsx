@@ -13,7 +13,6 @@ import {
   EMAIL,
   EXECUTIVE_EMAIL,
   JUBILEE_NOTE,
-  ORGANISING_INSTITUTIONS,
   contactPeople,
   ctaPrimary,
   navItems,
@@ -591,7 +590,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-            {CONFERENCE_NAME_SHORT}. Organised by {ORGANISING_INSTITUTIONS}. {JUBILEE_NOTE}.
+            {CONFERENCE_NAME_SHORT}. {JUBILEE_NOTE}.
           </p>
           <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
             {CONFERENCE_DATES} · {CONFERENCE_VENUE}

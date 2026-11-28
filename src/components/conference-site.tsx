@@ -26,7 +26,6 @@ import {
   SiteHeader,
   SocialPillLinks,
 } from "@/components/site-chrome";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   BROCHURE_URL,
   CONFERENCE_DATES,
@@ -34,15 +33,20 @@ import {
   CONFERENCE_THEMES_INTRO,
   CONFERENCE_THEME,
   CONFERENCE_VENUE,
-  EMAIL,
   JUBILEE_NOTE,
-  ORGANISING_INSTITUTIONS,
-  contactPeople,
   ctaPrimary,
 } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ content */
+
+/** Details shown in the Connect With Us section. */
+const CONTACT_EMAIL = "iptmeet@gmail.com";
+const CONTACT_VENUE = "Mumbai, Maharashtra";
+const secretariatContacts = [
+  { name: "Ms. R. Chameli", phone: "+91-9566038945", tel: "tel:+919566038945" },
+  { name: "Ms. Rishika Seal", phone: "+91-8897719214", tel: "tel:+918897719214" },
+];
 
 const journey = [
   { step: "01", title: "Ideas", note: "Discover" },
@@ -205,6 +209,7 @@ const submissionResources = [
     title: "Submission Categories",
     note: "Extended abstracts, PG students, speaking slots, workshop proposals, and posters.",
     icon: <ArrowUpRight size={18} aria-hidden="true" />,
+    href: "#conference-themes",
   },
 ];
 
@@ -223,22 +228,10 @@ const registrationFees = [
   { category: "Workshop Registration", amount: "800.00" },
 ];
 
-const leadershipGroups = [
-  {
-    id: "chair",
-    label: "Conference Chair",
-    description: "Leading the conference vision and programme.",
-    people: [{ role: "Conference Chair", name: "Prof. Varadraj Bapat", institute: "IIT Bombay" }],
-  },
-  {
-    id: "co-chairs",
-    label: "Conference Co-Chairs",
-    description: "Supporting conference leadership across both organising institutions.",
-    people: [
-      { role: "Conference Co-Chair", name: "Prof. Gouri Gargate", institute: "IIT Kharagpur" },
-      { role: "Conference Co-Chair", name: "Dr. Ranjit Das", institute: "IIT Bombay" },
-    ],
-  },
+const leadership = [
+  { role: "Conference Chair", name: "Prof. Varadraj Bapat", institute: "IIT Bombay" },
+  { role: "Conference Co-Chair", name: "Prof. Gouri Gargate", institute: "IIT Kharagpur" },
+  { role: "Conference Co-Chair", name: "Dr. Ranjit Das", institute: "IIT Bombay" },
 ];
 
 /* ------------------------------------------------------------------ timeline */
@@ -349,10 +342,10 @@ export function ConferenceSite() {
   const copyEmail = async () => {
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(EMAIL);
+        await navigator.clipboard.writeText(CONTACT_EMAIL);
       } else {
         const field = document.createElement("textarea");
-        field.value = EMAIL;
+        field.value = CONTACT_EMAIL;
         field.setAttribute("readonly", "");
         field.style.position = "fixed";
         field.style.opacity = "0";
@@ -365,7 +358,7 @@ export function ConferenceSite() {
       if (copyTimer.current) clearTimeout(copyTimer.current);
       copyTimer.current = setTimeout(() => setCopied(false), 2400);
     } catch {
-      window.location.href = `mailto:${EMAIL}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}`;
     }
   };
 
@@ -400,7 +393,7 @@ export function ConferenceSite() {
               {CONFERENCE_THEME}
             </p>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
-              {ORGANISING_INSTITUTIONS}. {JUBILEE_NOTE}.
+              {JUBILEE_NOTE}.
             </p>
 
             <dl className="mt-8 grid max-w-xl gap-5 border-t border-white/10 pt-6 sm:grid-cols-2">
@@ -881,17 +874,22 @@ export function ConferenceSite() {
               Conference Submissions
             </span>
             {submissionCategories.map((category) => (
-              <span
+              <a
                 key={category}
-                className="inline-flex items-center gap-1.5 rounded-sm border border-brand-line bg-white px-3 py-1.5 text-xs font-semibold text-brand-navy"
+                href="#conference-themes"
+                aria-label={`View conference themes — ${category}`}
+                className="inline-flex items-center gap-1.5 rounded-sm border border-brand-line bg-white px-3 py-1.5 text-xs font-semibold text-brand-navy transition hover:border-brand-teal hover:bg-brand-teal-soft hover:text-brand-teal focus-visible:border-brand-teal focus-visible:text-brand-teal"
               >
                 <Check size={13} className="text-brand-teal" aria-hidden="true" />
                 {category}
-              </span>
+              </a>
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-end justify-between gap-3">
+          <div
+            id="conference-themes"
+            className="mt-10 flex scroll-mt-20 flex-wrap items-end justify-between gap-3"
+          >
             <div>
               <SectionIndex index="03.1" label="Research Areas" />
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
@@ -991,20 +989,31 @@ export function ConferenceSite() {
 
             {/* resource cards */}
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {submissionResources.map((resource) => (
-                <article
-                  key={resource.title}
-                  className="group flex flex-col gap-3 rounded-sm border border-white/10 bg-white/[0.03] p-6 hover:border-brand-teal/50 hover:bg-white/[0.06] transition"
-                >
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-brand-teal-soft text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
-                    {resource.icon}
-                  </div>
-                  <h3 className="text-base font-semibold leading-snug text-white">
-                    {resource.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed text-white/60">{resource.note}</p>
-                </article>
-              ))}
+              {submissionResources.map((resource) => {
+                const classes =
+                  "group flex flex-col gap-3 rounded-sm border border-white/10 bg-white/[0.03] p-6 transition hover:border-brand-teal/50 hover:bg-white/[0.06]";
+                const content = (
+                  <>
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-sm bg-brand-teal-soft text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
+                      {resource.icon}
+                    </div>
+                    <h3 className="text-base font-semibold leading-snug text-white">
+                      {resource.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-white/60">{resource.note}</p>
+                  </>
+                );
+
+                return resource.href ? (
+                  <a key={resource.title} href={resource.href} className={classes}>
+                    {content}
+                  </a>
+                ) : (
+                  <article key={resource.title} className={classes}>
+                    {content}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -1108,65 +1117,33 @@ export function ConferenceSite() {
             titleId="leadership-title"
           />
 
-          <Tabs defaultValue="patrons" className="mt-10">
-            <TabsList
-              aria-label="Leadership categories"
-              className="flex h-auto w-full flex-wrap justify-start gap-2 rounded-sm bg-transparent p-0"
-            >
-              {leadershipGroups.map((group) => (
-                <TabsTrigger
-                  key={group.id}
-                  value={group.id}
-                  className="rounded-sm border border-brand-line bg-white px-4 py-2 text-sm font-semibold text-brand-slate shadow-none transition hover:border-brand-teal/40 hover:text-brand-navy data-[state=active]:border-brand-magenta data-[state=active]:bg-brand-magenta data-[state=active]:text-white data-[state=active]:shadow-sm"
+          <div className="mt-10 rounded-sm border border-brand-line bg-white p-6 sm:p-8">
+            <div className="border-b border-brand-line pb-6">
+              <h3 className="text-lg font-semibold text-brand-navy">
+                Conference Chair &amp; Co-Chairs
+              </h3>
+              <p className="mt-1 max-w-2xl text-sm leading-relaxed text-brand-slate">
+                Leading the conference vision and programme across IIT Bombay and IIT Kharagpur.
+              </p>
+            </div>
+
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {leadership.map((person) => (
+                <li
+                  key={person.name}
+                  className="rounded-sm border border-brand-line bg-brand-surface/70 p-5"
                 >
-                  {group.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-
-            {leadershipGroups.map((group) => (
-              <TabsContent key={group.id} value={group.id} className="mt-6">
-                <div className="rounded-sm border border-brand-line bg-white p-6 sm:p-8">
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-brand-line pb-6">
-                    <div>
-                      <h3 className="text-lg font-semibold text-brand-navy">{group.label}</h3>
-                      <p className="mt-1 max-w-2xl text-sm leading-relaxed text-brand-slate">
-                        {group.description}
-                      </p>
-                    </div>
-                    <span className="rounded-sm bg-brand-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-teal">
-                      Confirmed
-                    </span>
-                  </div>
-
-                  <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {group.people.map((person) => (
-                      <li
-                        key={person.name}
-                        className="rounded-sm border border-brand-line bg-brand-surface/70 p-5"
-                      >
-                        <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-magenta">
-                          {person.role}
-                        </p>
-                        <p className="mt-3 text-base font-semibold leading-snug text-brand-navy">
-                          {person.name}
-                        </p>
-                        <p className="mt-1 text-sm text-brand-slate">{person.institute}</p>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <p className="mt-6 flex items-start gap-2.5 text-xs leading-relaxed text-brand-slate">
-                    <span
-                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-teal"
-                      aria-hidden="true"
-                    />
-                    {ORGANISING_INSTITUTIONS}.
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-magenta">
+                    {person.role}
                   </p>
-                </div>
-              </TabsContent>
-            ))}
-          </Tabs>
+                  <p className="mt-3 text-base font-semibold leading-snug text-brand-navy">
+                    {person.name}
+                  </p>
+                  <p className="mt-1 text-sm text-brand-slate">{person.institute}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -1189,7 +1166,7 @@ export function ConferenceSite() {
               </h2>
               <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.1vw,1.05rem)] leading-relaxed text-body-text">
                 For enquiries on submissions, registration, sponsorship, and collaboration, contact
-                the conference conveners.
+                the conference secretariat.
               </p>
             </div>
 
@@ -1198,16 +1175,16 @@ export function ConferenceSite() {
               {/* Official email card */}
               <div className="rounded-md border border-brand-line/50 bg-brand-surface p-6 sm:p-7 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:bg-brand-teal/5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate/70">
-                  Official contact email
+                  Official email
                 </p>
                 <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between lg:gap-6">
                   <div className="flex items-center gap-2.5">
                     <Mail size={17} className="shrink-0 text-brand-teal/90" aria-hidden="true" />
                     <a
-                      href={`mailto:${EMAIL}`}
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="text-base font-semibold text-brand-navy/90 transition hover:text-brand-magenta"
                     >
-                      {EMAIL}
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                   <button
@@ -1233,25 +1210,22 @@ export function ConferenceSite() {
                 </div>
               </div>
 
-              {/* Conveners and co-conveners */}
+              {/* Conference Secretariat cards */}
               <div className="grid gap-5 sm:grid-cols-2">
-                {contactPeople.map((person) => (
+                {secretariatContacts.map((person) => (
                   <a
                     key={person.name}
-                    href={`mailto:${person.email}`}
+                    href={person.tel}
                     className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
-                      Connect With Us
+                      Conference Secretariat
                     </span>
                     <span className="mt-2 block text-sm font-semibold text-brand-navy/90 leading-tight">
                       {person.name}
                     </span>
-                    <span className="mt-1.5 block text-xs font-semibold uppercase tracking-[0.1em] text-brand-slate/70">
-                      {person.role} · {person.institute}
-                    </span>
-                    <span className="mt-2 block break-all text-sm text-brand-magenta/90">
-                      {person.email}
+                    <span className="mt-1.5 block text-sm text-brand-slate/70 transition-colors group-hover:text-brand-magenta">
+                      {person.phone}
                     </span>
                   </a>
                 ))}
@@ -1264,22 +1238,6 @@ export function ConferenceSite() {
                 </p>
                 <div className="mt-4 grid gap-5">
                   <div>
-                    <p className="text-sm leading-relaxed text-brand-navy/85">
-                      Indian Institute of Technology Bombay
-                      <br />
-                      Powai, Mumbai, Maharashtra, India — 400076
-                    </p>
-                    <a
-                      href="https://www.iitb.ac.in/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition-all duration-300 ease-out hover:text-brand-magenta hover:gap-2"
-                    >
-                      www.iitb.ac.in
-                      <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
-                  </div>
-                  <div className="border-t border-brand-line/50 pt-5">
                     <p className="text-sm leading-relaxed text-brand-navy/85">
                       Indian Institute of Technology Kharagpur
                       <br />
@@ -1295,9 +1253,22 @@ export function ConferenceSite() {
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>
-                  <p className="border-t border-brand-line/50 pt-5 text-xs leading-relaxed text-brand-slate">
-                    {JUBILEE_NOTE}.
-                  </p>
+                  <div className="border-t border-brand-line/50 pt-5">
+                    <p className="text-sm leading-relaxed text-brand-navy/85">
+                      Indian Institute of Technology Bombay
+                      <br />
+                      Powai, Mumbai, Maharashtra, India — 400076
+                    </p>
+                    <a
+                      href="https://www.iitb.ac.in/"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition-all duration-300 ease-out hover:text-brand-magenta hover:gap-2"
+                    >
+                      www.iitb.ac.in
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1310,9 +1281,7 @@ export function ConferenceSite() {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-teal/90">
                       Conference venue
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-brand-navy/90">
-                      {CONFERENCE_VENUE}
-                    </p>
+                    <p className="mt-1 text-sm font-semibold text-brand-navy/90">{CONTACT_VENUE}</p>
                   </div>
                   <a
                     href="https://maps.google.com/?q=Indian+Institute+of+Technology+Bombay+Powai+Mumbai"

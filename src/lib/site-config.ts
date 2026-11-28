@@ -11,8 +11,6 @@ export const CONFERENCE_THEMES_INTRO =
   "Themes are indicative and any submissions related to Management, Innovations, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology are welcome.";
 export const CONFERENCE_DATES = "18th–20th March, 2027";
 export const CONFERENCE_VENUE = "IIT Bombay";
-export const ORGANISING_INSTITUTIONS =
-  "Indian Institute of Technology Bombay (IIT Bombay) & Indian Institute of Technology Kharagpur (IIT Kharagpur)";
 export const JUBILEE_NOTE =
   "Celebrating IIT Kharagpur Platinum Jubilee (August 18, 2025 – August 18, 2027)";
 
