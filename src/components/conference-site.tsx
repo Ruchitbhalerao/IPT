@@ -35,6 +35,7 @@ import {
   CONFERENCE_VENUE,
   JUBILEE_NOTE,
   ctaPrimary,
+  contactPeople,
 } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -97,24 +98,28 @@ const features = [
 
 const stakeholders = [
   {
-    tag: "Track I",
-    title: "Academia and Research",
-    detail: "Academicians, researchers, and scholars working at the frontier of their fields.",
-  },
-  {
-    tag: "Track II",
+    tag: "Group 01",
     title: "Industry & IP Professionals",
-    detail: "Industry leaders, IP professionals, trademark and patent agents.",
+    detail:
+      "National and international industry leaders, IP professionals, and registered trademark and patent agents.",
   },
   {
-    tag: "Track III",
-    title: "Post-Graduate Students",
-    detail: "PG students in MBA, law, policy, humanities, science, and technology.",
+    tag: "Group 02",
+    title: "Faculty",
+    detail:
+      "National and international academicians and faculty members across management, law, policy, and technology.",
   },
   {
-    tag: "Track IV",
-    title: "Specialists and Policy Makers",
-    detail: "Government, institutional, and innovation-ecosystem leaders shaping policy.",
+    tag: "Group 03",
+    title: "Research Scholars",
+    detail:
+      "National and international doctoral and research scholars contributing original scholarship.",
+  },
+  {
+    tag: "Group 04",
+    title: "PG Students",
+    detail:
+      "Postgraduate students across MBA, Law, Policy, Humanities, and Science & Technology disciplines.",
   },
 ];
 
@@ -228,10 +233,29 @@ const registrationFees = [
   { category: "Workshop Registration", amount: "800.00" },
 ];
 
+/** Official convener email addresses from the conference brochure. */
+const leaderEmail = (name: string) =>
+  contactPeople.find((person) => person.name === name)?.email ?? "";
+
 const leadership = [
-  { role: "Conference Chair", name: "Prof. Varadraj Bapat", institute: "IIT Bombay" },
-  { role: "Conference Co-Chair", name: "Prof. Gouri Gargate", institute: "IIT Kharagpur" },
-  { role: "Conference Co-Chair", name: "Dr. Ranjit Das", institute: "IIT Bombay" },
+  {
+    role: "Conference Chair",
+    name: "Prof. Varadraj Bapat",
+    institute: "IIT Bombay",
+    email: leaderEmail("Prof. Varadraj Bapat"),
+  },
+  {
+    role: "Conference Co-Chair",
+    name: "Prof. Gouri Gargate",
+    institute: "IIT Kharagpur",
+    email: leaderEmail("Prof. Gouri Gargate"),
+  },
+  {
+    role: "Conference Co-Chair",
+    name: "Dr. Ranjit Das",
+    institute: "IIT Bombay",
+    email: leaderEmail("Dr. Ranjit Das"),
+  },
 ];
 
 /* ------------------------------------------------------------------ timeline */
@@ -691,8 +715,8 @@ export function ConferenceSite() {
                 </h3>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-brand-slate">
-                Four participant groups: academia and research, professional practitioners,
-                postgraduate students, and policy specialists.
+                Four participant groups aligned with our registration categories: industry and
+                IP professionals, faculty, research scholars, and postgraduate students.
               </p>
             </div>
 
@@ -1140,6 +1164,15 @@ export function ConferenceSite() {
                     {person.name}
                   </p>
                   <p className="mt-1 text-sm text-brand-slate">{person.institute}</p>
+                  {person.email && (
+                    <a
+                      href={`mailto:${person.email}`}
+                      className="mt-3 inline-flex items-start gap-2 break-all text-sm text-brand-slate transition hover:text-brand-magenta"
+                    >
+                      <Mail size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
+                      {person.email}
+                    </a>
+                  )}
                 </li>
               ))}
             </ul>
