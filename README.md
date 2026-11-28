@@ -2,7 +2,7 @@
 
 Source for the official conference website of **MIPT Meet 2027**: a single-page
 conference site with an anchored navigation menu, downloadable brochure and
-concept note, searchable paper tracks, leadership information, registration
+concept note, searchable paper tracks, convener information, registration
 dates, contacts, and a separate Executive Programme page with FAQs.
 
 ## Conference at a glance
@@ -65,12 +65,12 @@ TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it 
 
 ## What's on the site
 
-- Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Leadership, Contact Us, Executive Programme, and FAQs
+- Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Conveners, Contact Us, Executive Programme, and FAQs
 - Brochure PDF in a dialog, plus a direct concept-note download
 - Scopus indexed proceeding and special issue publication highlights, eight conference highlights
 - Searchable conference themes and five submission categories
 - Important dates and registration fees (INR, excluding 18% GST)
-- Conference Chair / Co-Chairs tabs, convener contact cards with copy-to-clipboard email, and social links
+- Convener / Co-Convener cards with email links, plus secretariat contacts, official email copy-to-clipboard, and social links
 - Mobile navigation drawer and responsive layouts
 - Executive Programme page with schedule, fees, application steps, and FAQ accordion
 - SEO metadata and `schema.org/Event` structured data

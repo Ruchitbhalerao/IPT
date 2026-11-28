@@ -510,8 +510,8 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 Official conference details
               </DialogTitle>
               <DialogDescription className="text-sm leading-relaxed text-white/70">
-                Download the Concept Note below, or explore the full programme, themes, important
-                dates, registration fees, leadership, and contacts on this website.
+                Download the Concept Note, or explore the full programme, themes, important dates,
+                registration fees, conveners, and contacts.
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -519,7 +519,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
           <div className="space-y-4 px-6 py-6 sm:px-8">
             <div className="rounded-sm border border-brand-line bg-white p-5">
               <div className="flex items-center justify-between">
-                <span className="rounded-sm bg-brand-teal-soft px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-brand-teal">
+                <span className="rounded-sm bg-brand-teal-soft px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-brand-teal">
                   Available now
                 </span>
               </div>
@@ -532,7 +532,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               </p>
               <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
                 <Download size={16} aria-hidden="true" />
-                Download Concept Note
+                Download
               </a>
             </div>
 
@@ -543,13 +543,18 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                Latest conference flyer details
+                Conference flyer details
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
                 Publications, eight conference highlights, seven themes, important dates, submission
-                guidelines, registration fees, and conference leadership are all covered on this
+                guidelines, registration fees, and conference conveners are all covered on this
                 website.
               </p>
+              {/* TODO: point href to the flyer file when it is available. */}
+              <a href="#" download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
+                <Download size={16} aria-hidden="true" />
+                Download
+              </a>
             </div>
           </div>
 
@@ -689,19 +694,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             </li>
             {contactPeople.map((person) => (
               <li key={person.name}>
-                <a
-                  href={`mailto:${person.email}`}
-                  className="inline-flex items-start gap-2 break-all transition hover:text-white"
-                >
-                  <Mail
-                    size={15}
-                    className="mt-1 shrink-0 text-brand-teal-soft"
-                    aria-hidden="true"
-                  />
-                  <span>
-                    {person.name} ({person.role}) · {person.email}
-                  </span>
-                </a>
+                {person.name} ({person.role})
               </li>
             ))}
             <li className="text-sm text-white/70">

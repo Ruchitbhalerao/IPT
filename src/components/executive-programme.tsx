@@ -742,10 +742,9 @@ export function ExecutiveProgramme() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 {contactPeople.map((person) => (
-                  <a
+                  <div
                     key={person.name}
-                    href={`mailto:${person.email}`}
-                    className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
+                    className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
                       {person.role}
@@ -756,10 +755,7 @@ export function ExecutiveProgramme() {
                     <span className="mt-1.5 block text-xs text-brand-slate/70">
                       {person.institute}
                     </span>
-                    <span className="mt-2 block break-all text-sm text-brand-magenta/90">
-                      {person.email}
-                    </span>
-                  </a>
+                  </div>
                 ))}
               </div>
             </div>

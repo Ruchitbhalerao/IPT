@@ -31,7 +31,6 @@ import {
   CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_THEMES_INTRO,
-  CONFERENCE_THEME,
   CONFERENCE_VENUE,
   JUBILEE_NOTE,
   ctaPrimary,
@@ -43,7 +42,6 @@ import { cn } from "@/lib/utils";
 
 /** Details shown in the Connect With Us section. */
 const CONTACT_EMAIL = "iptmeet@gmail.com";
-const CONTACT_VENUE = "Mumbai, Maharashtra";
 const secretariatContacts = [
   { name: "Ms. R. Chameli", phone: "+91-9566038945", tel: "tel:+919566038945" },
   { name: "Ms. Rishika Seal", phone: "+91-8897719214", tel: "tel:+918897719214" },
@@ -233,31 +231,6 @@ const registrationFees = [
   { category: "Workshop Registration", amount: "800.00" },
 ];
 
-/** Official convener email addresses from the conference brochure. */
-const leaderEmail = (name: string) =>
-  contactPeople.find((person) => person.name === name)?.email ?? "";
-
-const leadership = [
-  {
-    role: "Conference Chair",
-    name: "Prof. Varadraj Bapat",
-    institute: "IIT Bombay",
-    email: leaderEmail("Prof. Varadraj Bapat"),
-  },
-  {
-    role: "Conference Co-Chair",
-    name: "Prof. Gouri Gargate",
-    institute: "IIT Kharagpur",
-    email: leaderEmail("Prof. Gouri Gargate"),
-  },
-  {
-    role: "Conference Co-Chair",
-    name: "Dr. Ranjit Das",
-    institute: "IIT Bombay",
-    email: leaderEmail("Dr. Ranjit Das"),
-  },
-];
-
 /* ------------------------------------------------------------------ timeline */
 
 function KeyDatesTimeline() {
@@ -413,41 +386,38 @@ export function ConferenceSite() {
 
         <div className="shell relative grid items-center gap-14 py-14 sm:py-16 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:py-24">
           <div>
-            <h1 className="font-display text-[3rem] font-extrabold leading-[0.92] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+            <h1 className="text-center font-display text-[3rem] font-extrabold leading-[0.92] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
               MIPT Meet{" "}
               <span className="bg-gradient-to-br from-[#FFD6EE] via-[#F585C9] to-[#B82E8D] bg-clip-text text-transparent">
                 2027
               </span>
             </h1>
 
-            <p className="mt-6 max-w-xl font-display text-base font-semibold leading-snug text-white/85 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-center font-display text-base font-semibold leading-snug text-white/85 sm:text-lg">
               {CONFERENCE_NAME_SHORT}
             </p>
 
-            <div className="mt-7 flex items-center gap-1.5" aria-hidden="true">
+            <div className="mt-7 flex items-center justify-center gap-1.5" aria-hidden="true">
               <span className="h-px w-12 bg-brand-teal" />
               <span className="h-px w-3 bg-brand-magenta" />
             </div>
 
-            <p className="mt-6 max-w-xl font-display text-lg font-semibold leading-snug text-white sm:text-xl">
-              {CONFERENCE_THEME}
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/60 sm:text-base">
-              {JUBILEE_NOTE}.
-            </p>
-
-            <dl className="mt-8 grid max-w-xl gap-5 border-t border-white/10 pt-6 sm:grid-cols-2">
+            <dl className="mt-8 grid max-w-xl gap-5 border-t border-white/10 pt-6">
               <div className="border-l-2 border-brand-teal pl-3.5">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
                   Dates
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-white">{CONFERENCE_DATES}</dd>
+                <dd className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
+                  {CONFERENCE_DATES}
+                </dd>
               </div>
               <div className="border-l-2 border-brand-magenta pl-3.5">
-                <dt className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/50">
+                <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
                   Venue
                 </dt>
-                <dd className="mt-1 text-sm font-semibold text-white">{CONFERENCE_VENUE}</dd>
+                <dd className="mt-1.5 font-display text-xl font-bold text-white sm:text-2xl">
+                  {CONFERENCE_VENUE}
+                </dd>
               </div>
             </dl>
 
@@ -485,8 +455,8 @@ export function ConferenceSite() {
               <div className="mt-8 border-t border-brand-line" aria-hidden="true" />
 
               <div className="mt-6 text-center">
-                <p className="inline-flex items-center rounded-sm border border-brand-navy/10 bg-brand-surface px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-brand-navy/65">
-                  {CONFERENCE_VENUE}
+                <p className="inline-flex items-center rounded-sm border border-brand-navy/10 bg-brand-surface px-3 py-1 text-[10px] font-bold tracking-[0.18em] text-brand-navy/65">
+                  Venue: <span className="uppercase">{CONFERENCE_VENUE}</span>
                 </p>
                 <p className="mt-4 font-display text-2xl font-extrabold tracking-tight text-brand-navy">
                   {CONFERENCE_DATES}
@@ -533,14 +503,13 @@ export function ConferenceSite() {
 
         {/* core journey strip */}
         <div className="relative border-y border-white/10 bg-brand-navy-deep/70 text-white backdrop-blur-sm">
-          <div className="shell grid gap-8 py-10 lg:grid-cols-[minmax(0,14rem)_1fr] lg:items-center lg:gap-12">
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+          <div className="shell py-10">
+            <div className="mb-8 text-center">
+              <p className="text-2xl font-bold uppercase tracking-[0.2em] text-white sm:text-3xl">
                 The conference journey
               </p>
-              <p className="mt-2 text-2xl font-semibold leading-snug text-white">
-                From possibility
-                <br className="hidden lg:block" /> to progress.
+              <p className="mt-2 text-lg font-semibold leading-snug text-white/70 sm:text-xl">
+                From possibility to progress
               </p>
             </div>
             {/* Mobile/tablet: 2-col grid; Desktop: flex row with arrow connectors */}
@@ -548,12 +517,12 @@ export function ConferenceSite() {
               {journey.map((item, index) => (
                 <li key={item.title} className="contents">
                   <div className="flex flex-1 items-center gap-3.5 rounded-sm border border-white/10 bg-white/[0.04] px-4 py-4 transition-colors hover:border-brand-teal/30 hover:bg-white/[0.07]">
-                    <span className="font-mono text-sm font-bold tracking-wider text-brand-teal">
+                    <span className="font-mono text-lg font-bold tracking-wider text-brand-teal">
                       {item.step}
                     </span>
                     <span className="min-w-0 border-l border-white/10 pl-3">
-                      <span className="block text-sm font-semibold text-white">{item.title}</span>
-                      <span className="block text-xs text-white/50">{item.note}</span>
+                      <span className="block text-base font-semibold text-white">{item.title}</span>
+                      <span className="block text-sm text-white/50">{item.note}</span>
                     </span>
                   </div>
                   {index < journey.length - 1 && (
@@ -576,7 +545,7 @@ export function ConferenceSite() {
               index="01"
               label="Highlights"
               title="Conference Publications & Highlights"
-              description="Scopus indexed publication opportunities, international speakers, dedicated post-graduate and industry tracks, and special panels on the themes shaping Viksit Bharat."
+              description="Scopus indexed publication opportunities, international speakers, dedicated PG, UG and industry tracks, and special panels on the themes shaping Viksit Bharat."
               titleId="highlights-title"
             />
           </div>
@@ -1071,7 +1040,7 @@ export function ConferenceSite() {
 
             <div className="rounded-sm border border-white/15 bg-brand-navy-deep/60 p-6">
               <div className="border-b border-white/10 pb-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal-soft/80">
+                <p className="text-center text-[11px] font-semibold uppercase tracking-[0.16em] text-brand-teal-soft/80">
                   Registration Fees (INR) excluding 18% GST
                 </p>
               </div>
@@ -1102,25 +1071,25 @@ export function ConferenceSite() {
         </div>
       </section>
 
-      {/* --------------------------------------------------------- leadership */}
+      {/* ---------------------------------------------------------- conveners */}
       <section
-        id="leadership"
-        aria-labelledby="leadership-title"
+        id="conveners"
+        aria-labelledby="conveners-title"
         className="scroll-mt-20 border-b border-brand-line bg-brand-surface py-16 sm:py-20 lg:py-24"
       >
         <div className="shell">
           <SectionHeading
             index="05"
-            label="Leadership"
-            title="Conference Leadership"
-            description={`Conference Chair and Co-Chairs from IIT Bombay and IIT Kharagpur. ${JUBILEE_NOTE}.`}
-            titleId="leadership-title"
+            label="Conveners"
+            title="Conference Conveners"
+            description={`Conveners and Co-Conveners from IIT Bombay and IIT Kharagpur. ${JUBILEE_NOTE}.`}
+            titleId="conveners-title"
           />
 
           <div className="mt-10 rounded-sm border border-brand-line bg-white p-6 sm:p-8">
             <div className="border-b border-brand-line pb-6">
               <h3 className="text-lg font-semibold text-brand-navy">
-                Conference Chair &amp; Co-Chairs
+                Conveners &amp; Co-Conveners
               </h3>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-brand-slate">
                 Leading the conference vision and programme across IIT Bombay and IIT Kharagpur.
@@ -1128,7 +1097,7 @@ export function ConferenceSite() {
             </div>
 
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {leadership.map((person) => (
+              {contactPeople.map((person) => (
                 <li
                   key={person.name}
                   className="rounded-sm border border-brand-line bg-brand-surface/70 p-5"
@@ -1140,15 +1109,6 @@ export function ConferenceSite() {
                     {person.name}
                   </p>
                   <p className="mt-1 text-sm text-brand-slate">{person.institute}</p>
-                  {person.email && (
-                    <a
-                      href={`mailto:${person.email}`}
-                      className="mt-3 inline-flex items-start gap-2 break-all text-sm text-brand-slate transition hover:text-brand-magenta"
-                    >
-                      <Mail size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
-                      {person.email}
-                    </a>
-                  )}
                 </li>
               ))}
             </ul>
@@ -1290,7 +1250,9 @@ export function ConferenceSite() {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-teal/90">
                       Conference venue
                     </p>
-                    <p className="mt-1 text-sm font-semibold text-brand-navy/90">{CONTACT_VENUE}</p>
+                    <p className="mt-1 text-sm font-semibold text-brand-navy/90">
+                      {CONFERENCE_VENUE}
+                    </p>
                   </div>
                   <a
                     href="https://maps.google.com/?q=Indian+Institute+of+Technology+Bombay+Powai+Mumbai"

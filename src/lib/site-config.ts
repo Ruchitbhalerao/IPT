@@ -25,28 +25,24 @@ export type ContactPerson = {
   name: string;
   role: string;
   institute: string;
-  email: string;
 };
 
-/** Conveners and their official contact addresses from the conference flyer. */
+/** Conveners and co-conveners from the conference flyer. */
 export const contactPeople: ContactPerson[] = [
   {
     name: "Prof. Varadraj Bapat",
     role: "Convener",
     institute: "IIT Bombay",
-    email: "varadraj@som.iitb.ac.in",
   },
   {
-    name: "Dr. Ranjit Das",
+    name: "Dr. Ranjit Kumar Das",
     role: "Co-Convener",
     institute: "IIT Bombay",
-    email: "drrkdas@iitb.ac.in",
   },
   {
     name: "Prof. Gouri Gargate",
     role: "Co-Convener",
     institute: "IIT Kharagpur",
-    email: "gouri@rgsoipl.iitkgp.ac.in",
   },
 ];
 
@@ -65,13 +61,13 @@ export const navItems: NavItem[] = [
   { label: "Conference Brochure", id: "brochure", dialog: true },
   { label: "Call for Papers", href: "#cfp", id: "cfp" },
   { label: "Dates & Registration", href: "#dates-registration", id: "dates-registration" },
-  { label: "Leadership", href: "#leadership", id: "leadership" },
+  { label: "Conveners", href: "#conveners", id: "conveners" },
   { label: "Contact Us", href: "#contact", id: "contact" },
   { label: "Executive Programme", to: "/executive-programme", id: "executive" },
   { label: "FAQs", to: "/executive-programme", hash: "faqs", id: "faqs" },
 ];
 
-export const sectionIds = ["home", "about", "cfp", "dates-registration", "leadership", "contact"];
+export const sectionIds = ["home", "about", "cfp", "dates-registration", "conveners", "contact"];
 
 export const ctaPrimary =
   "inline-flex items-center justify-center gap-2 rounded-sm bg-brand-magenta px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-magenta/25 transition hover:bg-brand-magenta/90 hover:shadow-xl hover:shadow-brand-magenta/30";
