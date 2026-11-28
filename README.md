@@ -1,49 +1,131 @@
-# Conference Website
+# MIPT Meet 2027 — Conference Website
 
-create a wesbite for this meet follow the structure 
+Source for the official conference website of **MIPT Meet 2027**: a single-page
+conference site with an anchored navigation menu, downloadable brochure and
+concept note, searchable paper tracks, leadership information, registration
+dates, contacts, and a separate Executive Programme page with FAQs.
 
+## Conference at a glance
 
-Menu
+| | |
+| --- | --- |
+| **Event** | International Conference on Management, Innovation, Intellectual Property & Technology Transfer for Viksit Bharat (MIPT Meet 2027) |
+| **Theme** | From Ideas to Impact: AI, Emerging Technologies, Management Practices, Indian Knowledge Systems, and IP Ecosystems for Viksit Bharat |
+| **Dates** | 18–20 March 2027 |
+| **Venue** | Mumbai, Maharashtra, India |
+| **Organiser** | Indian Institute of Technology Kharagpur |
+| **Contact** | iptmeet@gmail.com |
 
-Home
+## Tech stack
 
-About
+- **React 19** with **TypeScript**
+- **TanStack Start** — file-based routing with server-side rendering
+- **Vite 8** and **Nitro** (Cloudflare Workers build target)
+- **Tailwind CSS v4** for the visual system (`src/styles.css`)
+- **Radix UI** primitives and shadcn-style components in `src/components/ui`
+- **lucide-react** icons, **react-hook-form** + **zod**, **recharts**
+- **Vitest** + **Testing Library** for tests
+- **Bun** as the package manager (`bun.lock`); npm also works
 
-Conference Brochure
+## Getting started
 
-Call for Papers
+Requirements: Node.js 20.19+ (or Bun 1.x).
 
-Dates & Registration
-
-Leadership
-
-Contact Us
-
-
-
-all the inforamtion should be accurate as per the brochure (cocnepptnote
-
-
-build it in html js css
-
-This project was built with [Lovable](https://lovable.dev).
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ed1b3622-8fa2-4317-a8c0-4752505638d5).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```bash
+git clone https://github.com/Ruchitbhalerao/IPT.git
+cd IPT
+bun install          # or: npm install
+bun run dev          # or: npm run dev
 ```
-# IPT
+
+Open the local URL printed by Vite (by default `http://localhost:3000`).
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Start the Vite dev server |
+| `bun run build` | Production build (TanStack Start + Nitro, output in `.output/`) |
+| `bun run build:dev` | Production build in development mode |
+| `bun run preview` | Preview the production build locally |
+| `bun run lint` | Run ESLint |
+| `bun run format` | Format the project with Prettier |
+| `bun run test` | Run the Vitest suite once |
+| `bun run test:watch` | Run Vitest in watch mode |
+
+## Routes
+
+| File | URL | Purpose |
+| --- | --- | --- |
+| `src/routes/index.tsx` | `/` | Main conference page, metadata, and Event JSON-LD |
+| `src/routes/executive-programme.tsx` | `/executive-programme` | Executive Programme details and FAQs |
+| `src/routes/__root.tsx` | — | Root document shell shared by both routes |
+
+TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it by hand.
+
+## What's on the site
+
+- Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Leadership, Contact Us, Executive Programme, and FAQs
+- Brochure PDF in a dialog, plus a direct concept-note download
+- Searchable conference tracks and paper formats
+- Important dates and registration timeline
+- Leadership tabs, contact cards with copy-to-clipboard email, and social links
+- Mobile navigation drawer and responsive layouts
+- Executive Programme page with schedule, fees, application steps, and FAQ accordion
+- SEO metadata and `schema.org/Event` structured data
+
+## Project structure
+
+```
+public/
+  downloads/ipt-meet-2027-concept-note.pdf   # concept note download
+  DeepTech-Strategy-Commercialisation-Brochure.pdf
+  favicon.ico, favicon.png, poster.jpg, robots.txt
+src/
+  assets/                 # logos, badge, and brand artwork
+  components/
+    conference-site.tsx   # homepage sections and content
+    executive-programme.tsx
+    site-chrome.tsx       # shared header, footer, section headings
+    ui/                   # reusable Radix/shadcn-style components
+  lib/
+    site-config.ts        # conference identity, nav items, dates, contacts
+    social-links.ts       # official social profiles
+    utils.ts              # cn() and shared helpers
+  routes/                 # file-based routes (see table above)
+  styles.css              # global styles and design tokens
+  test/                   # Vitest tests
+  router.tsx, server.ts, start.ts
+```
+
+## Updating content
+
+Most public-facing text and links live in two files:
+
+- `src/lib/site-config.ts` — conference name, dates, tagline, navigation items, emails, brochure/concept-note URLs, and contact people.
+- `src/lib/social-links.ts` — official social profile URLs and labels.
+
+Section copy for the homepage is in `src/components/conference-site.tsx`; the
+Executive Programme content is in `src/components/executive-programme.tsx`.
+Replace the PDFs in `public/` to update downloads. Global colours and typography
+are defined in `src/styles.css`.
+
+## Tests
+
+```bash
+bun run test
+```
+
+Routing is covered in `src/test/app-routing.test.tsx`; test setup lives in
+`src/test/setup.ts`.
+
+## Deployment
+
+```bash
+bun run build
+bun run preview
+```
+
+The build emits a Nitro server bundle in `.output/` targeting Cloudflare Workers.
+Configure any required environment variables in your hosting provider before
+deploying.
