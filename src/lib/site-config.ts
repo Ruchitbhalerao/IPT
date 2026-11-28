@@ -6,9 +6,9 @@ export const CONFERENCE_NAME_SHORT =
   "International Conference on Management, Innovation, Intellectual Property, and Technology Transfer for Viksit Bharat";
 export const CONFERENCE_NAME = `${CONFERENCE_NAME_SHORT} (${CONFERENCE_BRAND})`;
 export const CONFERENCE_THEME =
-  "An international forum on management, innovation, intellectual property, and technology transfer for Viksit Bharat.";
+  "An international forum on management, innovation, intellectual property, and technology transfer for Viksit Bharat";
 export const CONFERENCE_THEMES_INTRO =
-  "Themes are indicative and any submissions related to Management, Innovations, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology are welcome.";
+  "Themes are indicative and any submissions related to Management, Innovations, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology are welcome";
 export const CONFERENCE_DATES = "18th–20th March, 2027";
 export const CONFERENCE_VENUE = "IIT Bombay";
 export const JUBILEE_NOTE =
@@ -30,17 +30,17 @@ export type ContactPerson = {
 /** Conveners and co-conveners from the conference flyer. */
 export const contactPeople: ContactPerson[] = [
   {
-    name: "Prof. Varadraj Bapat",
+    name: "Prof Varadraj Bapat",
     role: "Convener",
     institute: "IIT Bombay",
   },
   {
-    name: "Dr. Ranjit Kumar Das",
+    name: "Dr Ranjit Kumar Das",
     role: "Co-Convener",
     institute: "IIT Bombay",
   },
   {
-    name: "Prof. Gouri Gargate",
+    name: "Prof Gouri Gargate",
     role: "Co-Convener",
     institute: "IIT Kharagpur",
   },

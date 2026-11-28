@@ -1,11 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   Copy,
-  Download,
   File,
   FileText,
   Layout,
@@ -15,7 +13,6 @@ import {
 } from "lucide-react";
 
 import iitBombayLogo from "@/assets/iit-bombay-logo.svg";
-import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import iitKharagpurLogo from "@/assets/iit-kharagpur-logo.svg";
 import miptBadge from "@/assets/mipt-meet-2027-badge.webp";
 import miptFullLogo from "@/assets/mipt-meet-2027-full-logo.webp";
@@ -27,12 +24,10 @@ import {
   SocialPillLinks,
 } from "@/components/site-chrome";
 import {
-  BROCHURE_URL,
   CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_THEMES_INTRO,
   CONFERENCE_VENUE,
-  JUBILEE_NOTE,
   ctaPrimary,
   contactPeople,
 } from "@/lib/site-config";
@@ -43,8 +38,8 @@ import { cn } from "@/lib/utils";
 /** Details shown in the Connect With Us section. */
 const CONTACT_EMAIL = "iptmeet@gmail.com";
 const secretariatContacts = [
-  { name: "Ms. R. Chameli", phone: "+91-9566038945", tel: "tel:+919566038945" },
-  { name: "Ms. Rishika Seal", phone: "+91-8897719214", tel: "tel:+918897719214" },
+  { name: "Ms R Chameli", phone: "+91-9566038945", tel: "tel:+919566038945" },
+  { name: "Ms Rishika Seal", phone: "+91-8897719214", tel: "tel:+918897719214" },
 ];
 
 const journey = [
@@ -60,38 +55,14 @@ const publications = [
 ];
 
 const features = [
-  {
-    title: "Separate Track for Post-Graduate Students",
-    text: "A dedicated track and submission category for post-graduate students.",
-  },
-  {
-    title: "Speaking Slots for Industry & IP Professionals",
-    text: "Speaking slots for industry leaders and IP professionals.",
-  },
-  {
-    title: "Pre-Conference Workshop: March 18, 2027",
-    text: "A pre-conference workshop on March 18, 2027.",
-  },
-  {
-    title: "International Speakers Including WIPO & Max Planck Institute",
-    text: "International speakers including WIPO and the Max Planck Institute.",
-  },
-  {
-    title: "Special Panel on IKS & Traditional Knowledge",
-    text: "A special panel on Indian Knowledge Systems and traditional knowledge.",
-  },
-  {
-    title: "Special Panel on IP Professionals Focused on Best Statutory Practices",
-    text: "IP professionals discuss best statutory practices.",
-  },
-  {
-    title: "Special Panel on IP Finance & Technology Commercialization",
-    text: "A special panel on IP finance and technology commercialization.",
-  },
-  {
-    title: "Special Panel on AI & Research Challenges",
-    text: "A special panel on AI and research challenges.",
-  },
+  "Separate Track for PG & UG Students",
+  "Speaking Slots for Industry & IP Professionals",
+  "Pre-Conference Workshop: March 18, 2027",
+  "International Speakers Including WIPO & Max Planck Institute",
+  "Special Panel on IKS & Traditional Knowledge",
+  "Special Panel on IP Professionals & Start-up Ecosystem",
+  "Special Panel on Start-up Finance & Technology Commercialization",
+  "Special Panel on AI & Innovation",
 ];
 
 const stakeholders = [
@@ -99,34 +70,34 @@ const stakeholders = [
     tag: "Group 01",
     title: "Industry & IP Professionals",
     detail:
-      "National and international industry leaders, IP professionals, and registered trademark and patent agents.",
+      "National and international industry leaders, IP professionals, and registered trademark and patent agents",
   },
   {
     tag: "Group 02",
     title: "Faculty",
     detail:
-      "National and international academicians and faculty members across management, law, policy, and technology.",
+      "National and international academicians and faculty members across management, law, policy, and technology",
   },
   {
     tag: "Group 03",
     title: "Research Scholars",
     detail:
-      "National and international doctoral and research scholars contributing original scholarship.",
+      "National and international doctoral and research scholars contributing original scholarship",
   },
   {
     tag: "Group 04",
-    title: "PG Students",
+    title: "PG & UG Students",
     detail:
-      "Postgraduate students across MBA, Law, Policy, Humanities, and Science & Technology disciplines.",
+      "PG and UG students across MBA, Law, Policy, Humanities, and Science & Technology disciplines",
   },
 ];
 
 const submissionCategories = [
   "Extended Abstracts Submissions",
-  "PG Students Submissions",
-  "Speaking Slots Submissions",
+  "PG & UG Students Submissions",
+  "Speaking Slots Executive Summary Submissions",
   "Workshop Proposal Submissions",
-  "Poster Submissions",
+  "Poster Abstract Submissions",
 ];
 
 const tracks = [
@@ -195,22 +166,22 @@ function getMilestoneStatuses(now: Date): MilestoneStatus[] {
 const submissionResources = [
   {
     title: "Extended Abstract Length",
-    note: "1500 words.",
+    note: "1500 words",
     icon: <FileText size={18} aria-hidden="true" />,
   },
   {
     title: "Executive Summary for Speaking Slot",
-    note: "1000 words.",
+    note: "1000 words",
     icon: <Layout size={18} aria-hidden="true" />,
   },
   {
     title: "Originality Requirement",
-    note: "All submissions must be original, unpublished, and not currently under review elsewhere.",
+    note: "All submissions must be original, unpublished, and not currently under review elsewhere",
     icon: <File size={18} aria-hidden="true" />,
   },
   {
     title: "Submission Categories",
-    note: "Extended abstracts, PG students, speaking slots, workshop proposals, and posters.",
+    note: "Extended abstracts, PG and UG students, speaking slots, workshop proposals, and posters",
     icon: <ArrowUpRight size={18} aria-hidden="true" />,
     href: "#conference-themes",
   },
@@ -224,7 +195,7 @@ const registrationFees = [
   { category: "Faculty", amount: "3,500.00" },
   { category: "Research Scholar (National & International)", amount: "2,000.00" },
   {
-    category: "PG Students (MBA, Law, Policy, Humanities, Science & Technology)",
+    category: "PG & UG Students (MBA, Law, Policy, Humanities, Science & Technology)",
     amount: "1,500.00",
   },
   { category: "International Faculty & Industry, IP Professionals", amount: "5,000.00" },
@@ -545,7 +516,7 @@ export function ConferenceSite() {
               index="01"
               label="Highlights"
               title="Conference Publications & Highlights"
-              description="Scopus indexed publication opportunities, international speakers, dedicated PG, UG and industry tracks, and special panels on the themes shaping Viksit Bharat."
+              description="Scopus indexed publication opportunities, international speakers, dedicated PG, UG and industry tracks, and special panels on the themes shaping Viksit Bharat"
               titleId="highlights-title"
             />
           </div>
@@ -567,13 +538,12 @@ export function ConferenceSite() {
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {features.map(({ title, text }) => (
+            {features.map((title) => (
               <article
                 key={title}
-                className="flex flex-col rounded-sm border border-brand-line bg-white p-6"
+                className="flex items-center rounded-sm border border-brand-line bg-white p-6"
               >
                 <h3 className="text-base font-semibold text-brand-navy">{title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-slate">{text}</p>
               </article>
             ))}
           </div>
@@ -591,7 +561,7 @@ export function ConferenceSite() {
             index="02"
             label="About"
             title="Conference Overview"
-            description="Organised by IIT Bombay and IIT Kharagpur, MIPT Meet 2027 is an international forum for researchers, practitioners, and policymakers working on management, innovation, intellectual property, and technology transfer for Viksit Bharat."
+            description="Organised by IIT Kharagpur & IIT Bombay, MIPT Meet 2027 is an international forum for students, researchers, practitioners, and policymakers working in Management, Science & Technology, Law, Policy, Innovation & Technology Transfer for Viksit Bharat"
             titleId="about-title"
           />
 
@@ -603,16 +573,10 @@ export function ConferenceSite() {
               <h3 className="mt-5 text-2xl font-bold tracking-tight text-brand-navy">
                 A multidisciplinary platform for the innovation economy
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-brand-slate">
-                MIPT Meet 2027 unites researchers, academicians, industry and IP professionals,
-                policymakers, entrepreneurs, and post-graduate students to deliberate on management,
-                innovation, intellectual property, Indian Knowledge Systems, and technology
-                transfer.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-brand-slate">
+              <p className="mt-4 text-base leading-relaxed text-justify text-brand-slate">
                 The conference creates a shared space to exchange ideas, present research, examine
                 policy challenges, and build meaningful collaboration across academia, industry,
-                government, and innovation ecosystems.
+                government, and innovation ecosystems
               </p>
               <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-brand-line pt-6 text-sm">
                 <div>
@@ -661,7 +625,7 @@ export function ConferenceSite() {
               </div>
               <p className="max-w-md text-sm leading-relaxed text-brand-slate">
                 Four participant groups aligned with our registration categories: industry and IP
-                professionals, faculty, research scholars, and postgraduate students.
+                professionals, faculty, research scholars, and PG and UG students
               </p>
             </div>
 
@@ -690,108 +654,6 @@ export function ConferenceSite() {
         </div>
       </section>
 
-      {/* ---------------------------------------------- executive programme CTA */}
-      <section
-        aria-labelledby="executive-callout-title"
-        className="border-y border-brand-line bg-brand-surface py-16 sm:py-20"
-      >
-        <div className="shell">
-          <div className="relative overflow-hidden rounded-sm border border-brand-line bg-brand-navy p-8 text-white sm:p-12">
-            <div
-              className="pointer-events-none absolute -top-12 -right-12 h-56 w-56 rounded-full bg-brand-teal/10 blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-12 -left-12 h-56 w-56 rounded-full bg-brand-magenta/10 blur-3xl"
-              aria-hidden="true"
-            />
-
-            <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
-              <div>
-                <SectionIndex index="02.2" label="Executive Programme" tone="dark" />
-                <h2
-                  id="executive-callout-title"
-                  className="mt-4 text-[clamp(1.75rem,3.2vw,2.75rem)] font-bold leading-[1.12] tracking-tight text-white"
-                >
-                  IIT Kharagpur Executive Programme in DeepTech Strategy &amp; Commercialisation
-                </h2>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">
-                  A 60-hour blended executive development certificate programme — from innovation
-                  and IP governance to technology transfer and market leadership. Includes MIPT Meet
-                  2027 conference access.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {["60 Hours (Blended Mode)", "15 Jan – 15 Aug 2027", "Alternate Weekends"].map(
-                    (pill) => (
-                      <span
-                        key={pill}
-                        className="inline-flex items-center rounded-sm border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[11px] font-semibold text-white/85"
-                      >
-                        {pill}
-                      </span>
-                    ),
-                  )}
-                </div>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                  <Link to="/executive-programme" className={ctaPrimary}>
-                    Explore Programme &amp; FAQs
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </Link>
-                  <a
-                    href={BROCHURE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    download
-                    className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-teal hover:bg-white/10"
-                  >
-                    Download Programme Brochure
-                    <Download size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="rounded-sm border border-white/15 bg-white p-7 text-brand-navy sm:p-9">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-teal">
-                  Executive Development Certificate Programme
-                </p>
-                <p className="mt-4 font-display text-3xl font-extrabold tracking-tight text-brand-navy">
-                  60 Hours
-                </p>
-                <p className="mt-1 text-sm text-brand-slate">
-                  30 hours of structured modules + 30 hours of applied project work
-                </p>
-                <div className="mt-6 space-y-3 border-t border-brand-line pt-6 text-sm">
-                  <p className="flex items-center justify-between gap-4">
-                    <span className="text-brand-slate">Duration</span>
-                    <span className="font-semibold">15 Jan – 15 Aug 2027</span>
-                  </p>
-                  <p className="flex items-center justify-between gap-4">
-                    <span className="text-brand-slate">Mode</span>
-                    <span className="font-semibold">Blended · Alternate Weekends</span>
-                  </p>
-                  <p className="flex items-center justify-between gap-4">
-                    <span className="text-brand-slate">Conference</span>
-                    <span className="font-semibold">MIPT Meet 2027 included</span>
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center gap-3 border-t border-brand-line pt-5">
-                  <img
-                    src={iitJubilee}
-                    alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
-                    className="h-11 w-auto shrink-0 object-contain"
-                  />
-                  <p className="text-[10px] font-semibold uppercase leading-snug tracking-[0.14em] text-brand-slate">
-                    IIT Kharagpur
-                    <br />
-                    Platinum Jubilee · 1951–2027
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ---------------------------------------------------------------- cfp */}
       <section
         id="cfp"
@@ -804,7 +666,7 @@ export function ConferenceSite() {
               index="03"
               label="Call for Papers"
               title="Conference Themes and Submissions"
-              description="Original, unpublished work is invited across seven indicative themes and five submission categories."
+              description="Original, unpublished work is invited across seven indicative themes and five submission categories"
               titleId="cfp-title"
             />
             <div className="flex w-full flex-col gap-2 lg:w-80">
@@ -902,7 +764,7 @@ export function ConferenceSite() {
                     &amp; much more…
                   </h3>
                   <p className="mt-1 text-xs leading-relaxed text-brand-navy/70">
-                    Cross-disciplinary submissions welcome.
+                    Cross-disciplinary submissions welcome
                   </p>
                 </div>
               </article>
@@ -911,10 +773,10 @@ export function ConferenceSite() {
             {filteredTracks.length === 0 && !showMoreCard ? (
               <div className="col-span-full rounded-sm border border-dashed border-brand-line bg-brand-surface px-6 py-10 text-center">
                 <p className="text-base font-semibold text-brand-navy">
-                  No themes match “{query.trim()}”.
+                  No themes match “{query.trim()}”
                 </p>
                 <p className="mt-1 text-sm text-brand-slate">
-                  Try a broader keyword, or explore the full list.
+                  Try a broader keyword, or explore the full list
                 </p>
                 <button
                   type="button"
@@ -944,7 +806,7 @@ export function ConferenceSite() {
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70">
                 Extended abstracts are limited to 1500 words, and the executive summary for a
-                speaking slot is limited to 1000 words.
+                speaking slot is limited to 1000 words
               </p>
             </div>
 
@@ -952,7 +814,7 @@ export function ConferenceSite() {
             <div className="mt-12 rounded-sm border border-white/20 bg-white/[0.06] px-6 py-5 sm:px-8 sm:py-6">
               <p className="text-sm leading-relaxed text-white/85">
                 All submissions must be original, unpublished, and not currently under review
-                elsewhere.
+                elsewhere
               </p>
             </div>
 
@@ -1009,7 +871,7 @@ export function ConferenceSite() {
               index="04"
               label="Dates & Registration"
               title="Key Dates and Deadlines"
-              description="Submission deadlines, acceptance notification, and conference dates for MIPT Meet 2027."
+              description="Submission deadlines, acceptance notification, and conference dates for MIPT Meet 2027"
               tone="dark"
               titleId="dates-title"
             />
@@ -1032,9 +894,9 @@ export function ConferenceSite() {
                 Registration Information
               </h3>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/65">
-                MIPT Meet 2027 welcomes delegates from academia, industry, government, and practice.
+                MIPT Meet 2027 welcomes delegates from academia, industry, government, and practice
                 Choose the category that matches your participation, including workshop
-                registration.
+                registration
               </p>
             </div>
 
@@ -1082,7 +944,7 @@ export function ConferenceSite() {
             index="05"
             label="Conveners"
             title="Conference Conveners"
-            description={`Conveners and Co-Conveners from IIT Bombay and IIT Kharagpur. ${JUBILEE_NOTE}.`}
+            description="Conveners and Co-Conveners from IIT Kharagpur and IIT Bombay"
             titleId="conveners-title"
           />
 
@@ -1092,7 +954,7 @@ export function ConferenceSite() {
                 Conveners &amp; Co-Conveners
               </h3>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-brand-slate">
-                Leading the conference vision and programme across IIT Bombay and IIT Kharagpur.
+                Leading the conference vision and programme across IIT Bombay and IIT Kharagpur
               </p>
             </div>
 
@@ -1135,7 +997,7 @@ export function ConferenceSite() {
               </h2>
               <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.1vw,1.05rem)] leading-relaxed text-body-text">
                 For enquiries on submissions, registration, sponsorship, and collaboration, contact
-                the conference secretariat.
+                the conference secretariat
               </p>
             </div>
 
@@ -1283,7 +1145,7 @@ export function ConferenceSite() {
                 Official Social Channels
               </p>
               <p className="mt-2 text-sm leading-relaxed text-brand-slate">
-                Follow MIPT Meet 2027 for conference updates and announcements.
+                Follow MIPT Meet 2027 for conference updates and announcements
               </p>
               <SocialPillLinks className="mt-5" />
             </div>

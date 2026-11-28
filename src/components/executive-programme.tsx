@@ -38,168 +38,168 @@ const faqs = [
     id: "faq-01",
     question: "How will this programme help me?",
     answer:
-      "This programme is designed to help participants develop practical knowledge and skills in DeepTech innovation, intellectual property, technology transfer, commercialisation, and market strategy. The learning can be applied directly to your professional work, business challenges, research, innovation projects, or consulting cases.",
+      "This programme is designed to help participants develop practical knowledge and skills in DeepTech innovation, intellectual property, technology transfer, commercialisation, and market strategy The learning can be applied directly to your professional work, business challenges, research, innovation projects, or consulting cases",
   },
   {
     id: "faq-02",
     question: "Is the course conducted online or offline?",
     answer:
-      "The programme is conducted primarily through a blended learning approach, combining online learning with selected in-person components.",
+      "The programme is conducted primarily through a blended learning approach, combining online learning with selected in-person components",
   },
   {
     id: "faq-03",
     question: "Are the classes conducted virtually?",
     answer:
-      "Yes. The learning sessions are designed to be conducted online, offering flexibility for working professionals and executives.",
+      "Yes The learning sessions are designed to be conducted online, offering flexibility for working professionals and executives",
   },
   {
     id: "faq-04",
     question: "Will the classes be conducted on weekdays or weekends?",
     answer:
-      "The programme sessions are scheduled primarily on weekends, making it suitable for working professionals and executives.",
+      "The programme sessions are scheduled primarily on weekends, making it suitable for working professionals and executives",
   },
   {
     id: "faq-05",
     question: "How many hours is the certification programme?",
-    answer: "This is a 60-hour Executive Certification Programme from IIT Kharagpur.",
+    answer: "This is a 60-hour Executive Certification Programme from IIT Kharagpur",
   },
   {
     id: "faq-06",
     question: "What is the structure of the 60-hour programme?",
     answer:
-      "The programme includes 30 hours of structured learning modules and 30 hours of project work.",
+      "The programme includes 30 hours of structured learning modules and 30 hours of project work",
   },
   {
     id: "faq-07",
     question: "What certificate will I receive after completing the programme?",
     answer:
-      "On successful completion, participants will receive an Executive Development Programme Certificate from IIT Kharagpur.",
+      "On successful completion, participants will receive an Executive Development Programme Certificate from IIT Kharagpur",
   },
   {
     id: "faq-08",
     question: "Is this a certificate program?",
-    answer: "Yes, this is a certificate program offered by IIT Kharagpur.",
+    answer: "Yes, this is a certificate program offered by IIT Kharagpur",
   },
   {
     id: "faq-09",
     question: "Why should I choose this programme?",
     answer:
-      "This programme is designed to help participants develop practical knowledge and skills in DeepTech innovation, intellectual property, technology transfer, commercialisation, and market strategy. The learning can be applied directly to your professional work, business challenges, research, innovation projects, or consulting cases.",
+      "This programme is designed to help participants develop practical knowledge and skills in DeepTech innovation, intellectual property, technology transfer, commercialisation, and market strategy The learning can be applied directly to your professional work, business challenges, research, innovation projects, or consulting cases",
   },
   {
     id: "faq-10",
     question: "What kind of projects will participants undertake?",
     answer:
-      "Participants will work on practical and flexible projects that can be aligned with their day-to-day professional practice, organisational challenges, business problems, research, innovation projects, or consulting cases.",
+      "Participants will work on practical and flexible projects that can be aligned with their day-to-day professional practice, organisational challenges, business problems, research, innovation projects, or consulting cases",
   },
   {
     id: "faq-11",
     question: "Can I apply what I learn directly to my professional work?",
     answer:
-      "Yes. One of the key features of the programme is its practical and application-oriented approach. Participants can connect their learning with real-world problems and apply relevant concepts directly to their professional practice or projects.",
+      "Yes One of the key features of the programme is its practical and application-oriented approach Participants can connect their learning with real-world problems and apply relevant concepts directly to their professional practice or projects",
   },
   {
     id: "faq-12",
     question: "Is the programme suitable for working professionals?",
     answer:
-      "Yes. The weekend schedule, online learning format, and flexible project-based approach make the programme particularly suitable for executives, professionals, researchers, entrepreneurs, and other working individuals.",
+      "Yes The weekend schedule, online learning format, and flexible project-based approach make the programme particularly suitable for executives, professionals, researchers, entrepreneurs, and other working individuals",
   },
   {
     id: "faq-13",
     question: "Will the project work be flexible?",
     answer:
-      "Yes. The project component is intended to be flexible and practice-oriented, allowing participants to relate their learning to relevant real-life challenges and professional contexts.",
+      "Yes The project component is intended to be flexible and practice-oriented, allowing participants to relate their learning to relevant real-life challenges and professional contexts",
   },
   {
     id: "faq-14",
     question: "How many hours will be conducted each weekend?",
     answer:
-      "The programme follows a structured schedule spread across the duration of the program. The exact number of teaching hours per weekend/session will be communicated through the detailed programme schedule.",
+      "The programme follows a structured schedule spread across the duration of the program The exact number of teaching hours per weekend/session will be communicated through the detailed programme schedule",
   },
   {
     id: "faq-15",
     question: "Who should consider enrolling in this programme?",
     answer:
-      "The programme is suitable for professionals and individuals interested in DeepTech and emerging technologies, Innovation and entrepreneurship, Intellectual Property and IP strategy, Technology transfer, Research commercialisation, Startup and venture development, and Corporate innovation and strategy.",
+      "The programme is suitable for professionals and individuals interested in DeepTech and emerging technologies, Innovation and entrepreneurship, Intellectual Property and IP strategy, Technology transfer, Research commercialisation, Startup and venture development, and Corporate innovation and strategy",
   },
   {
     id: "faq-16",
     question: "How to make payment?",
     answer:
-      "An e-mail will be communicated from Principal Coordinator/Convenor/Organizer, IIT Kharagpur to the shortlisted applicants stating the payment procedure once shortlisting is confirmed.",
+      "An e-mail will be communicated from Principal Coordinator/Convenor/Organizer, IIT Kharagpur to the shortlisted applicants stating the payment procedure once shortlisting is confirmed",
   },
   {
     id: "faq-17",
     question: "Do I have to pay the conference fees separately?",
     answer:
-      "No. The executive programme is inclusive of conference fees. The participant does not have to make any separate payment for attending the conference (MIPT Meet 2027).",
+      "No The executive programme is inclusive of conference fees The participant does not have to make any separate payment for attending the conference (MIPT Meet 2027)",
   },
   {
     id: "faq-18",
-    question: "What does the 30 hrs. Project work include?",
+    question: "What does the 30 hrs Project work include?",
     answer:
-      "The 30 hrs. project work includes a step-by-step breakdown of programme projects, discussion of a sample project, guided hands-on project work, the option for participants to bring their own projects, and an end-to-end focus from problem to solution to commercialisation.",
+      "The 30 hrs project work includes a step-by-step breakdown of programme projects, discussion of a sample project, guided hands-on project work, the option for participants to bring their own projects, and an end-to-end focus from problem to solution to commercialisation",
   },
   {
     id: "faq-19",
     question: "Will any booklets be provided?",
     answer:
-      "Yes. The programme includes 06 booklets (03 booklets for theory and 03 booklets for practical). Each booklet separately focuses on DeepTech and Commercialisation, Intellectual Property, and Technology Transfer.",
+      "Yes The programme includes 06 booklets (03 booklets for theory and 03 booklets for practical) Each booklet separately focuses on DeepTech and Commercialisation, Intellectual Property, and Technology Transfer",
   },
   {
     id: "faq-20",
     question: "Are there any workshops too?",
     answer:
-      "Yes. The programme consists of at least 02 workshops — 01 at the start of the programme and 01 at the end of the programme.",
+      "Yes The programme consists of at least 02 workshops — 01 at the start of the programme and 01 at the end of the programme",
   },
   {
     id: "faq-21",
     question: "What are the Key Highlights of the programme?",
     answer:
-      "The programme is inclusive of conference fees, workshop fees, and resources fees, and participants learn from industry experts in the fields of DeepTech, commercialisation, intellectual property, and technology transfer.",
+      "The programme is inclusive of conference fees, workshop fees, and resources fees, and participants learn from industry experts in the fields of DeepTech, commercialisation, intellectual property, and technology transfer",
   },
   {
     id: "faq-22",
     question: "I have more doubts, where do I contact?",
-    answer: `Contact the executive programme team via email at ${EXECUTIVE_EMAIL} or ${PROGRAMME_EMAIL}. For conference enquiries, contact the conveners listed on the conference website.`,
+    answer: `Contact the executive programme team via email at ${EXECUTIVE_EMAIL} or ${PROGRAMME_EMAIL} For conference enquiries, contact the conveners listed on the conference website`,
   },
 ];
 
 const applicationSteps = [
   {
     title: "Sign Up",
-    detail: "Create your account on the IIT Kharagpur ERP continuing education portal.",
+    detail: "Create your account on the IIT Kharagpur ERP continuing education portal",
   },
   {
     title: "Verify Email-ID",
-    detail: "Confirm your registered email address to activate your applicant profile.",
+    detail: "Confirm your registered email address to activate your applicant profile",
   },
   {
     title: "Login & Complete Profile",
-    detail: "Sign in and complete your professional and educational details.",
+    detail: "Sign in and complete your professional and educational details",
   },
   {
     title: "Select Program & Apply Now",
     detail:
-      "Choose the DeepTech Strategy & Commercialisation programme and submit your application.",
+      "Choose the DeepTech Strategy & Commercialisation programme and submit your application",
   },
 ];
 
 const leadership = [
   {
-    name: "Prof. Gouri Gargate",
+    name: "Prof Gouri Gargate",
     role: "Programme Director, IIT Kharagpur",
     meta: `${PROGRAMME_EMAIL}  |  +91 7972124930`,
     href: `mailto:${PROGRAMME_EMAIL}`,
     tel: "tel:+917972124930",
   },
   {
-    name: "Dr. Shankar Venugopal",
+    name: "Dr Shankar Venugopal",
     role: "Industry Mentor",
     meta: "Vice President, Mahindra & Mahindra",
   },
   {
-    name: "Dr. Osman Ahmed",
+    name: "Dr Osman Ahmed",
     role: "Industry Mentor",
     meta: "Advisor, Pacific Northwest National Laboratory",
   },
@@ -373,7 +373,7 @@ export function ExecutiveProgramme() {
             index="02"
             label="Programme Overview"
             title="Programme Highlights, Schedule & Fees"
-            description="A blended executive development certificate programme built around structured learning, applied project work, industry mentorship, and included access to MIPT Meet 2027."
+            description="A blended executive development certificate programme built around structured learning, applied project work, industry mentorship, and included access to MIPT Meet 2027"
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -391,7 +391,7 @@ export function ExecutiveProgramme() {
                     <h4 className="text-sm font-semibold text-brand-navy">Structured Modules</h4>
                     <p className="mt-1 text-sm leading-relaxed text-brand-slate">
                       22 hrs online across 22 modules + 8 hrs in-person 2-day workshop in Chennai,
-                      Mumbai, or Kolkata.
+                      Mumbai, or Kolkata
                     </p>
                   </div>
                 </div>
@@ -403,7 +403,7 @@ export function ExecutiveProgramme() {
                     <h4 className="text-sm font-semibold text-brand-navy">Applied Project Work</h4>
                     <p className="mt-1 text-sm leading-relaxed text-brand-slate">
                       Practice-oriented projects that can be aligned with your work, research,
-                      innovation projects, or consulting cases.
+                      innovation projects, or consulting cases
                     </p>
                   </div>
                 </div>
@@ -488,7 +488,7 @@ export function ExecutiveProgramme() {
             <p className="mt-5 max-w-3xl rounded-sm border border-brand-line bg-brand-surface px-5 py-4 text-sm leading-relaxed text-brand-slate">
               <span className="font-semibold text-brand-navy">Note:</span> Inclusive of MIPT Meet
               2027 International Conference fees, workshop fees, and 06 study booklets (03 theory +
-              03 practical).
+              03 practical)
             </p>
           </div>
 
@@ -547,7 +547,7 @@ export function ExecutiveProgramme() {
               index="03"
               label="FAQs"
               title="Frequently Asked Questions"
-              description="Answers to the most common questions about the executive programme, its structure, projects, fees, and application process."
+              description="Answers to the most common questions about the executive programme, its structure, projects, fees, and application process"
               titleId="faqs-title"
             />
             <div className="flex w-full flex-col gap-2 lg:w-80">
@@ -638,10 +638,10 @@ export function ExecutiveProgramme() {
           ) : (
             <div className="mt-6 rounded-sm border border-dashed border-brand-line bg-white px-6 py-12 text-center">
               <p className="text-base font-semibold text-brand-navy">
-                No FAQs match “{query.trim()}”.
+                No FAQs match “{query.trim()}”
               </p>
               <p className="mt-1 text-sm text-brand-slate">
-                Try a broader keyword, or browse all 22 questions.
+                Try a broader keyword, or browse all 22 questions
               </p>
               <button
                 type="button"
@@ -662,7 +662,7 @@ export function ExecutiveProgramme() {
             index="04"
             label="How to Apply & Contact"
             title="Application Steps & Contact Secretariat"
-            description="Applications are submitted through the IIT Kharagpur ERP continuing education portal. Follow the four steps below and reach the executive programme team if you need assistance."
+            description="Applications are submitted through the IIT Kharagpur ERP continuing education portal Follow the four steps below and reach the executive programme team if you need assistance"
           />
 
           <div className="mt-10">

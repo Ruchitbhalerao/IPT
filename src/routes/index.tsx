@@ -50,7 +50,7 @@ export const Route = createFileRoute("/")({
       { title: `${CONFERENCE_BRAND} | IIT Bombay & IIT Kharagpur` },
       {
         name: "description",
-        content: `Join ${CONFERENCE_BRAND}, ${CONFERENCE_NAME_SHORT.toLowerCase()} in ${CONFERENCE_VENUE}, ${CONFERENCE_DATES}.`,
+        content: `Join ${CONFERENCE_BRAND}, ${CONFERENCE_NAME_SHORT.toLowerCase()} in ${CONFERENCE_VENUE}, ${CONFERENCE_DATES}`,
       },
       {
         property: "og:title",
@@ -58,7 +58,7 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:description",
-        content: `${CONFERENCE_THEME}. ${CONFERENCE_DATES} in ${CONFERENCE_VENUE}.`,
+        content: `${CONFERENCE_THEME} ${CONFERENCE_DATES} in ${CONFERENCE_VENUE}`,
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

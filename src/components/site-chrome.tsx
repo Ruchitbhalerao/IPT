@@ -511,7 +511,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               </DialogTitle>
               <DialogDescription className="text-sm leading-relaxed text-white/70">
                 Download the Concept Note, or explore the full programme, themes, important dates,
-                registration fees, conveners, and contacts.
+                registration fees, conveners, and contacts
               </DialogDescription>
             </DialogHeader>
           </div>
@@ -528,7 +528,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
                 Conference concept, themes, submission details, and contact information in one
-                document.
+                document
               </p>
               <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
                 <Download size={16} aria-hidden="true" />
@@ -548,7 +548,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
                 Publications, eight conference highlights, seven themes, important dates, submission
                 guidelines, registration fees, and conference conveners are all covered on this
-                website.
+                website
               </p>
               {/* TODO: point href to the flyer file when it is available. */}
               <a href="#" download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
@@ -597,7 +597,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
             />
           </div>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-            {CONFERENCE_NAME_SHORT}. {JUBILEE_NOTE}.
+            {CONFERENCE_NAME_SHORT} {JUBILEE_NOTE}
           </p>
           <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
             {CONFERENCE_DATES} · {CONFERENCE_VENUE}
@@ -715,7 +715,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-white/50">
             © 2026–2027 MIPT Meet · Indian Institute of Technology Bombay & Indian Institute of
-            Technology Kharagpur. All rights reserved.
+            Technology Kharagpur All rights reserved
           </p>
           {isHome ? (
             <a
