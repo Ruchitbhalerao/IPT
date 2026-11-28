@@ -647,63 +647,23 @@ export function ConferenceSite() {
 
             <article className="flex flex-col rounded-sm border border-brand-line bg-white p-7 sm:p-9">
               <span className="w-fit rounded-sm bg-brand-teal-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
-                About IIT Kharagpur
-              </span>
-              <h3 className="mt-5 text-2xl font-bold tracking-tight text-brand-navy">
-                India&apos;s first IIT. An Institute of National Importance.
-              </h3>
-              <p className="mt-4 text-base leading-relaxed text-brand-slate">
-                Established in 1951, the Indian Institute of Technology Kharagpur is the first and
-                one of the most prestigious IITs in India. Recognised as an Institute of National
-                Importance, it has pioneered education and research across science, engineering,
-                technology, management, and the social sciences.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-brand-slate">
-                Its world-class laboratories, research centres, and facilities drive advances from
-                artificial intelligence, energy, and space technology to sustainable deep tech. The
-                institute is celebrating its Platinum Jubilee from August 18, 2025 to August 18,
-                2027.
-              </p>
-              <div className="mt-auto flex flex-wrap items-center justify-between gap-4 border-t border-brand-line pt-6">
-                <img
-                  src={iitJubilee}
-                  alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
-                  className="h-16 w-auto object-contain"
-                />
-                <a
-                  href="https://www.iitkgp.ac.in/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand-magenta transition hover:gap-3"
-                >
-                  Discover IIT Kharagpur
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          </div>
-
-          {/* official conference badge */}
-          <div className="mt-10 grid items-center gap-8 rounded-sm border border-brand-line bg-white p-7 sm:grid-cols-[minmax(0,16rem)_1fr] sm:gap-12 sm:p-9">
-            <img
-              src={miptBadge}
-              alt="Official MIPT Meet 2027 conference badge — 18th–20th March, 2027"
-              className="mx-auto h-auto w-full max-w-[16rem] object-contain"
-            />
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
                 Official conference identity
-              </p>
-              <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
-                MIPT Meet 2027
-              </h3>
+              </span>
+              <div className="flex flex-1 items-center justify-center py-8">
+                <img
+                  src={miptBadge}
+                  alt="Official MIPT Meet 2027 conference badge — 18th–20th March, 2027"
+                  className="h-auto w-full max-w-[15rem] object-contain"
+                />
+              </div>
+              <h3 className="text-2xl font-bold tracking-tight text-brand-navy">MIPT Meet 2027</h3>
               <p className="mt-3 text-base leading-relaxed text-brand-slate">
                 {CONFERENCE_NAME_SHORT}
               </p>
-              <p className="mt-4 text-sm font-semibold text-brand-magenta">
+              <p className="mt-6 border-t border-brand-line pt-6 text-sm font-semibold text-brand-magenta">
                 {CONFERENCE_DATES} · for Viksit Bharat
               </p>
-            </div>
+            </article>
           </div>
 
           <div className="mt-14">
@@ -715,8 +675,8 @@ export function ConferenceSite() {
                 </h3>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-brand-slate">
-                Four participant groups aligned with our registration categories: industry and
-                IP professionals, faculty, research scholars, and postgraduate students.
+                Four participant groups aligned with our registration categories: industry and IP
+                professionals, faculty, research scholars, and postgraduate students.
               </p>
             </div>
 
@@ -893,8 +853,8 @@ export function ConferenceSite() {
             </div>
           </div>
 
-          <div className="mt-9 flex flex-wrap items-center gap-2.5 rounded-sm border border-brand-line bg-brand-surface px-5 py-4">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
+          <div className="mt-9 flex flex-wrap items-center gap-3.5 rounded-sm border border-brand-line bg-brand-surface px-5 py-3">
+            <span className="border-r border-brand-line pr-3.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
               Conference Submissions
             </span>
             {submissionCategories.map((category) => (
