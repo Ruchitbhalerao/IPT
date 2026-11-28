@@ -1,24 +1,21 @@
 import {
   ArrowRight,
-  ArrowUpRight,
   CalendarDays,
   Check,
   Clock3,
   Download,
+  GraduationCap,
   Mail,
   Phone,
 } from "lucide-react";
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
-import miptAltLogo from "@/assets/mipt-meet-2027-logo-alt.webp";
 import { SectionHeading, SectionIndex, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import {
   BROCHURE_URL,
-  ERP_URL,
   EXECUTIVE_EMAIL,
   PROGRAMME_EMAIL,
   ctaPrimary,
-  contactPeople,
 } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
@@ -60,7 +57,7 @@ const leadership = [
   {
     name: "Dr Osman Ahmed",
     role: "Industry Mentor",
-    meta: "Advisor, Pacific Northwest National Laboratory",
+    meta: "Independant Consultant",
   },
 ];
 
@@ -130,15 +127,6 @@ export function ExecutiveProgramme() {
                   Download Programme Brochure (PDF)
                   <Download size={17} aria-hidden="true" />
                 </a>
-                <a
-                  href={ERP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/20 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-white transition hover:border-brand-teal hover:bg-white/10"
-                >
-                  Apply via IIT Kharagpur ERP
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
               </div>
             </div>
 
@@ -148,11 +136,19 @@ export function ExecutiveProgramme() {
                 aria-hidden="true"
               />
               <div className="relative rounded-sm border border-white/15 bg-white p-7 text-brand-navy shadow-[0_40px_120px_-40px_rgba(5,8,30,0.8)] sm:p-8">
-                <img
-                  src={miptAltLogo}
-                  alt="MIPT Meet 2027 conference logo"
-                  className="mx-auto mb-6 h-auto w-full max-w-[15rem] object-contain"
-                />
+                <div className="mb-6 flex flex-col items-center text-center">
+                  <div className="flex items-center justify-center gap-3">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-navy text-white">
+                      <GraduationCap size={22} strokeWidth={1.8} aria-hidden="true" />
+                    </span>
+                    <p className="font-display text-2xl font-extrabold leading-none tracking-tight text-brand-navy sm:text-[1.7rem]">
+                      Executive <span className="text-brand-magenta">Programme</span>
+                    </p>
+                  </div>
+                  <p className="mt-3 w-full max-w-[15rem] border-t-2 border-brand-teal pt-2 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.16em] text-brand-slate">
+                    DeepTech Strategy &amp; Commercialisation
+                  </p>
+                </div>
                 <div className="flex items-center gap-3 border-b border-brand-line pb-5">
                   <img
                     src={iitJubilee}
@@ -349,7 +345,9 @@ export function ExecutiveProgramme() {
                   <h4 className="mt-4 text-base font-semibold leading-snug text-brand-navy">
                     {person.name}
                   </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-slate">{person.meta}</p>
+                  {!person.href ? (
+                    <p className="mt-2 text-sm leading-relaxed text-brand-slate">{person.meta}</p>
+                  ) : null}
                   {person.href ? (
                     <div className="mt-auto flex flex-wrap items-center gap-4 border-t border-brand-line pt-5 text-sm">
                       <a
@@ -413,23 +411,6 @@ export function ExecutiveProgramme() {
                 </li>
               ))}
             </ol>
-            <div className="mt-6 flex flex-col gap-3 rounded-sm border border-brand-line bg-brand-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-sm font-semibold text-brand-navy">
-                  Select Program &amp; Apply Now
-                </p>
-                <p className="mt-1 break-all text-sm text-brand-slate">{ERP_URL}</p>
-              </div>
-              <a
-                href={ERP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(ctaPrimary, "shrink-0")}
-              >
-                Apply via ERP
-                <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
-            </div>
           </div>
 
           <div className="mt-14">
@@ -437,7 +418,7 @@ export function ExecutiveProgramme() {
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
               Talk to the executive programme team
             </h3>
-            <div className="mt-6 grid gap-5 lg:grid-cols-2">
+            <div className="mt-6 grid gap-5">
               <div className="rounded-md border border-brand-line/50 bg-brand-surface p-6 shadow-sm transition hover:border-brand-teal/60 hover:bg-brand-teal/5 sm:p-7">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate/70">
                   Executive programme email
@@ -459,47 +440,6 @@ export function ExecutiveProgramme() {
                   </a>
                 </div>
               </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                {contactPeople.map((person) => (
-                  <div
-                    key={person.name}
-                    className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm"
-                  >
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
-                      {person.role}
-                    </span>
-                    <span className="mt-2 block text-sm font-semibold leading-tight text-brand-navy/90">
-                      {person.name}
-                    </span>
-                    <span className="mt-1.5 block text-xs text-brand-slate/70">
-                      {person.institute}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-5 flex flex-col gap-4 rounded-md border border-brand-line/50 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-slate/70">
-                  Host institute
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/85">
-                  Indian Institute of Technology Kharagpur
-                  <br />
-                  Kharagpur, West Bengal, India — 721302
-                </p>
-              </div>
-              <a
-                href="https://www.iitkgp.ac.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-magenta/90 transition hover:gap-2.5 hover:text-brand-magenta"
-              >
-                www.iitkgp.ac.in
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>

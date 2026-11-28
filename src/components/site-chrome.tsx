@@ -116,6 +116,48 @@ export function SectionHeading({
   );
 }
 
+/**
+ * Text counterpart of the "Celebrating Platinum Jubilee" graphic, sized to sit
+ * between the MIPT Meet logo and the IIT Kharagpur jubilee emblem in the lockup.
+ */
+function JubileeCelebration({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      role="img"
+      aria-label="Celebrating IIT Kharagpur Platinum Jubilee, August 18 2025 to August 18 2027"
+      className={cn(
+        "flex shrink-0 flex-col items-center justify-center leading-none",
+        compact ? "hidden sm:flex" : "flex",
+      )}
+    >
+      <span
+        className={cn(
+          "font-script text-brand-navy",
+          compact ? "text-[11px] sm:text-[13px]" : "text-[13px] sm:text-[15px]",
+        )}
+      >
+        Celebrating
+      </span>
+      <span
+        className={cn(
+          "font-display font-extrabold uppercase tracking-tight text-brand-navy",
+          compact ? "text-[7px] sm:text-[8px]" : "text-[8px] sm:text-[10px]",
+        )}
+      >
+        Platinum Jubilee
+      </span>
+      <span
+        className={cn(
+          "mt-0.5 hidden items-center justify-center rounded-full bg-[#F58220] font-bold text-white",
+          compact ? "px-1.5 text-[6px] sm:inline-flex" : "px-2 text-[7px] sm:inline-flex",
+        )}
+      >
+        18 Aug 2025 – 18 Aug 2027
+      </span>
+    </span>
+  );
+}
+
 export function BrandLockup({
   className,
   compact = false,
@@ -139,6 +181,14 @@ export function BrandLockup({
         className={cn(
           "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
           compact ? "h-7" : "h-9",
+        )}
+        aria-hidden="true"
+      />
+      <JubileeCelebration compact={compact} />
+      <span
+        className={cn(
+          "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
+          compact ? "hidden h-7 sm:block" : "h-9",
         )}
         aria-hidden="true"
       />
@@ -303,7 +353,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             mobile
               ? "my-3 inline-flex w-full items-center justify-center rounded-sm bg-brand-magenta px-5 py-3 text-sm font-semibold text-white"
               : cn(
-                  "ml-2 inline-flex items-center rounded-sm bg-brand-magenta px-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-magenta/90",
+                  "ml-2 inline-flex shrink-0 items-center whitespace-nowrap rounded-sm bg-brand-magenta px-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-magenta/90",
                   collapsed ? "py-1.5" : "py-2",
                 )
           }
@@ -319,7 +369,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
           active ? "text-brand-magenta" : "text-brand-navy",
         )
       : cn(
-          "rounded-sm px-2.5 text-[13px] font-medium transition-all duration-300",
+          "whitespace-nowrap rounded-sm px-2.5 text-[13px] font-medium transition-all duration-300",
           collapsed ? "py-1.5" : "py-2",
           active
             ? "bg-brand-surface text-brand-navy"
@@ -541,15 +591,14 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 </span>
               </div>
               <h3 className="mt-3 text-lg font-semibold text-brand-navy">
-                Conference flyer details
+                MIPT Meet 2027 Brochure
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
                 Publications, eight conference highlights, seven themes, important dates, submission
                 guidelines, registration fees, and conference conveners are all covered on this
                 website
               </p>
-              {/* TODO: point href to the flyer file when it is available. */}
-              <a href="#" download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
+              <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
                 <Download size={16} aria-hidden="true" />
                 Download
               </a>
@@ -574,41 +623,38 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
 
   return (
     <footer className="border-t border-white/10 bg-brand-navy text-white">
-      <div
-        className={cn(
-          "shell grid gap-10 py-14 lg:gap-16 lg:py-16",
-          isHome ? "lg:grid-cols-[1.4fr_0.8fr_0.9fr]" : "lg:grid-cols-[1.4fr_0.9fr]",
-        )}
-      >
-        <div>
-          <div className="inline-flex items-center gap-4 rounded-sm bg-white px-4 py-3">
-            <img
-              src={miptLogo}
-              alt="MIPT Meet 2027"
-              className="h-9 w-auto max-w-[8rem] object-contain"
-            />
-            <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
-            <img
-              src={iitJubilee}
-              alt="IIT Kharagpur Platinum Jubilee emblem"
-              className="h-9 w-auto object-contain"
-            />
-          </div>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
-            {CONFERENCE_NAME_SHORT} {JUBILEE_NOTE}
-          </p>
-          <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
-            {CONFERENCE_DATES} · {CONFERENCE_VENUE}
-          </p>
-          <div className="mt-6">
-            <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
-              Follow MIPT Meet 2027
+      {isHome ? (
+        <div className="shell grid gap-10 py-14 lg:grid-cols-[1.4fr_0.8fr_0.9fr] lg:gap-16 lg:py-16">
+          <div>
+            <div className="inline-flex items-center gap-4 rounded-sm bg-white px-4 py-3">
+              <img
+                src={miptLogo}
+                alt="MIPT Meet 2027"
+                className="h-9 w-auto max-w-[8rem] object-contain"
+              />
+              <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
+              <JubileeCelebration />
+              <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
+              <img
+                src={iitJubilee}
+                alt="IIT Kharagpur Platinum Jubilee emblem"
+                className="h-9 w-auto object-contain"
+              />
+            </div>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
+              {CONFERENCE_NAME_SHORT} {JUBILEE_NOTE}
             </p>
-            <SocialIconLinks tone="dark" />
+            <p className="mt-4 inline-flex items-center rounded-sm border border-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-teal-soft/80">
+              {CONFERENCE_DATES} · {CONFERENCE_VENUE}
+            </p>
+            <div className="mt-6">
+              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/45">
+                Follow MIPT Meet 2027
+              </p>
+              <SocialIconLinks tone="dark" />
+            </div>
           </div>
-        </div>
 
-        {isHome ? (
           <nav aria-label="Footer navigation">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
               Quick links
@@ -618,22 +664,12 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
                 .filter((item) => item.href?.startsWith("#"))
                 .map((item) => (
                   <li key={item.label}>
-                    {isHome ? (
-                      <a
-                        href={item.href}
-                        className="text-sm text-white/70 transition hover:text-white"
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <Link
-                        to="/"
-                        hash={(item.href ?? "#home").slice(1)}
-                        className="text-sm text-white/70 transition hover:text-white"
-                      >
-                        {item.label}
-                      </Link>
-                    )}
+                    <a
+                      href={item.href}
+                      className="text-sm text-white/70 transition hover:text-white"
+                    >
+                      {item.label}
+                    </a>
                   </li>
                 ))}
               <li>
@@ -647,30 +683,28 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
               <li>
                 <a
                   href={CONCEPT_NOTE}
-                  download
-                  className="inline-flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
+                  className="text-sm text-white/70 transition hover:text-white"
                 >
-                  Concept Note (PDF)
-                  <Download size={13} aria-hidden="true" />
+                  Conference Details (pdf)
                 </a>
               </li>
             </ul>
           </nav>
-        ) : null}
 
-        <div>
-          <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
-            Contact
-          </h2>
-          <ul className="mt-4 space-y-3 text-sm text-white/70">
-            {contactPeople.map((person) => (
-              <li key={person.name}>
-                {person.name} ({person.role})
-              </li>
-            ))}
-          </ul>
+          <div>
+            <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/45">
+              Contact
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-white/70">
+              {contactPeople.map((person) => (
+                <li key={person.name}>
+                  {person.name} ({person.role})
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="border-t border-white/10">
         <div className="shell flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
