@@ -245,7 +245,7 @@ export function ExecutiveProgramme() {
 
         <div className="shell relative py-16 sm:py-20 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-16">
-            <div>
+            <div className="min-w-0">
               <p className="inline-flex max-w-full rounded-sm border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[10px] font-semibold uppercase leading-relaxed tracking-[0.14em] text-brand-teal-soft/90 sm:text-[11px]">
                 IIT Kharagpur · Platinum Jubilee (1951–2027) · Executive Development Certificate
                 Programme
@@ -254,7 +254,7 @@ export function ExecutiveProgramme() {
               <div className="mt-8">
                 <SectionIndex index="01" label="Executive Programme" tone="dark" />
               </div>
-              <h1 className="mt-4 max-w-3xl font-display text-[2.4rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.7rem]">
+              <h1 className="mt-4 max-w-3xl break-words font-display text-[clamp(1.9rem,7vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.7rem]">
                 IIT Kharagpur Executive Programme in{" "}
                 <span className="bg-gradient-to-br from-[#FFD6EE] via-[#F585C9] to-[#B82E8D] bg-clip-text text-transparent">
                   DeepTech Strategy &amp; Commercialisation

@@ -392,13 +392,15 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
           <Link
             to="/"
             hash="home"
+            aria-label="Back to conference website"
             className={cn(
               "inline-flex shrink-0 items-center gap-2 rounded-sm bg-brand-magenta px-3 text-xs font-semibold text-white shadow-sm transition hover:bg-brand-magenta/90 sm:px-4 sm:text-sm",
               collapsed ? "py-1.5" : "py-2",
             )}
           >
             <ArrowLeft size={16} aria-hidden="true" />
-            Back to conference website
+            <span className="sm:hidden">Back</span>
+            <span className="hidden sm:inline">Back to conference website</span>
           </Link>
         </div>
       </header>

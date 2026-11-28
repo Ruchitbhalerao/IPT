@@ -274,22 +274,38 @@ function KeyDatesTimeline() {
 
   return (
     <div className="relative mt-7">
+      {/*
+       * Below `lg` the rail is vertical and each milestone draws its own
+       * segment, so it always ends exactly at the last dot regardless of label
+       * length. From `lg` the layout flips to four columns and a single
+       * horizontal rail sits on the dots instead.
+       */}
       <span
-        className="absolute top-2 bottom-2 left-1 w-px bg-white/15 lg:top-1 lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto"
+        className="absolute top-1.5 right-1.5 left-1.5 hidden h-px bg-white/15 lg:block"
         aria-hidden="true"
       />
-      <ol className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <ol className="grid gap-9 lg:grid-cols-4 lg:gap-6">
         {milestones.map((milestone, index) => {
           const status = statuses[index];
           const isLive = status === "active";
           const isComplete = status === "complete";
           const isNext = !hasStarted && index === 0;
+          const isLast = index === milestones.length - 1;
 
           return (
-            <li key={milestone.label} className="relative pl-8 lg:pl-0 lg:pr-5">
+            <li
+              key={milestone.label}
+              className={cn(
+                "relative pl-8 lg:pl-0 lg:pr-5",
+                // Vertical connector from this dot to the next one. The 2.25rem
+                // extra height is the grid row gap (gap-9).
+                !isLast &&
+                  "after:absolute after:top-2.5 after:left-[5px] after:w-px after:bg-white/15 after:h-[calc(100%+2.25rem)] after:content-[''] lg:after:hidden",
+              )}
+            >
               <span
                 className={cn(
-                  "absolute left-0 top-1 grid h-2 w-2 place-items-center rounded-sm border bg-brand-navy lg:static lg:mb-6",
+                  "absolute top-1 left-0 grid h-3 w-3 place-items-center rounded-full border-2 bg-brand-navy lg:static lg:mb-6",
                   isLive
                     ? "border-brand-magenta ring-4 ring-brand-magenta/25"
                     : isComplete
@@ -887,7 +903,7 @@ export function ConferenceSite() {
           </div>
           <p className="mt-1.5 text-sm text-brand-slate">{CONFERENCE_THEMES_INTRO}</p>
 
-          <div className="mt-6 grid grid-cols-2 gap-3">
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
             {filteredTracks.map((track) => (
               <article
                 key={track.id}
