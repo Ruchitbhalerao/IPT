@@ -31,12 +31,11 @@ import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------- shared pieces */
 
-/** Pads numeric index segments to two digits: "2" -> "02", "3.1" -> "03.1". */
+/** Pads only the leading index segment to two digits: "2" -> "02", "3.2" -> "03.2". */
 function formatIndex(index: string): string {
-  return index
-    .split(".")
-    .map((part) => (/^\d+$/.test(part) ? part.padStart(2, "0") : part))
-    .join(".");
+  const [first, ...rest] = index.split(".");
+  const paddedFirst = /^\d+$/.test(first) ? first.padStart(2, "0") : first;
+  return [paddedFirst, ...rest].join(".");
 }
 
 /**
@@ -556,8 +555,8 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
 
       {/* ---------------------------------------------------- brochure dialog */}
       <Dialog open={brochureOpen} onOpenChange={setBrochureOpen}>
-        <DialogContent className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl gap-0 overflow-y-auto rounded-sm border-brand-line p-0 text-white sm:rounded-sm">
-          <div className="bg-brand-navy px-6 py-7 sm:px-8">
+        <DialogContent className="flex max-h-[calc(100dvh-2rem)] w-[calc(100%-1.5rem)] max-w-xl flex-col gap-0 overflow-hidden rounded-sm border-brand-line p-0 text-white sm:rounded-sm">
+          <div className="shrink-0 bg-brand-navy px-6 py-7 sm:px-10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand-teal-soft/75">
               Conference brochure
             </p>
@@ -572,7 +571,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             </DialogHeader>
           </div>
 
-          <div className="space-y-4 px-6 py-6 sm:px-8">
+          <div className="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-y-auto px-6 py-6 sm:px-10">
             <div className="rounded-sm border border-brand-line bg-white p-5">
               <div className="flex items-center justify-between">
                 <span className="rounded-sm bg-brand-teal-soft px-3 py-1 text-sm font-bold uppercase tracking-[0.12em] text-brand-teal">
@@ -613,7 +612,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             </div>
           </div>
 
-          <div className="flex justify-end border-t border-brand-line px-6 py-4 sm:px-8">
+          <div className="flex shrink-0 justify-end border-t border-brand-line px-6 py-4 sm:px-10">
             <DialogClose className="inline-flex items-center justify-center rounded-sm border border-brand-line bg-white px-5 py-2.5 text-sm font-semibold text-brand-navy transition hover:bg-brand-surface">
               Close
             </DialogClose>

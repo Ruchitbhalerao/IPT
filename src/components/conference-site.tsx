@@ -58,10 +58,10 @@ const publications = [
 ];
 
 const features = [
-  "Separate Track for UG & PG Students",
+  "International Speakers Including WIPO & Max Planck Institute",
   "Speaking Slots for Industry & IP Professionals",
   "Pre-Conference Workshop: March 18, 2027",
-  "International Speakers Including WIPO & Max Planck Institute",
+  "Separate Track for UG & PG Students",
   "Special Panel on IKS & Traditional Knowledge",
   "Special Panel for IP & Industry Professionals",
   "Special Panel on Start-up Finance & Technology Commercialization",
@@ -104,13 +104,13 @@ const submissionCategories = [
 
 const tracks = [
   "Contemporary Management Practices in the AI & Digital Era",
-  "Innovation Ecosystems & R&D Management",
-  "IKS, Traditional Knowledge & Indic Management",
-  "Cultural Heritage & Inclusive Growth",
-  "Technology Commercialization, IP Valuation & Venture Ecosystems",
-  "IP Law, Policy, Governance & Emerging Technologies",
-  "Emerging STEM Technologies & Technology Transfer",
+  "Innovation Ecosystems, Start Up Ecosystems & R&D Management",
+  "Indian Knowledge Systems (IKS) & Indic Management",
+  "Technology Commercialization, IP Audit, IP Valuation & Venture Ecosystems",
+  "IP & Competition Law, Policy, Governance & Emerging Technologies",
+  "Traditional Knowledge, Cultural Heritage & Inclusive Growth",
   "Sustainable Technologies, Public Value and Innovation for Viksit Bharat",
+  "Emerging STEM Technologies, IP Decisions & Technology Transfer",
   "IP & Competition Law, Judicial & Quasi-Judicial Practices, & Professional Engagement for Viksit Bharat",
 ].map((title, index) => ({ id: index + 1, title }));
 
@@ -725,12 +725,12 @@ export function ConferenceSite() {
             <div>
               <SectionIndex index="3.1" label="Research Areas" />
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
-                Conference Themes
+                Conference Tracks
               </h3>
             </div>
             <p aria-live="polite" className="text-sm text-brand-slate">
               Showing <span className="font-semibold text-brand-navy">{filteredTracks.length}</span>{" "}
-              of {tracks.length} themes
+              of {tracks.length} tracks
             </p>
           </div>
           <p className="mt-1.5 text-sm text-brand-slate">{CONFERENCE_THEMES_INTRO}</p>

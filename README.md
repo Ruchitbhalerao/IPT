@@ -79,7 +79,7 @@ TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it 
 
 ```
 public/
-  downloads/ipt-meet-2027-concept-note.pdf   # concept note download
+  downloads/mipt-meet-2027-concept-note.pdf   # concept note download
   DeepTech-Strategy-Commercialisation-Brochure.pdf
   favicon.ico, favicon.png, poster.jpg, robots.txt
 src/
