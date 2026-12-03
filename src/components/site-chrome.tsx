@@ -2,7 +2,6 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUp, Download, Menu, X } from "lucide-react";
 
-import iitBombayLogo from "@/assets/iit-bombay-logo.svg";
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
@@ -32,6 +31,14 @@ import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------- shared pieces */
 
+/** Pads numeric index segments to two digits: "2" -> "02", "3.1" -> "03.1". */
+function formatIndex(index: string): string {
+  return index
+    .split(".")
+    .map((part) => (/^\d+$/.test(part) ? part.padStart(2, "0") : part))
+    .join(".");
+}
+
 /**
  * Architectural index kicker: a two-digit mono number, slash separator, crisp
  * uppercase label and a short hairline rule instead of a floating dot.
@@ -60,7 +67,7 @@ export function SectionIndex({
             dark ? "text-brand-magenta-soft" : "text-brand-magenta",
           )}
         >
-          {index}
+          {formatIndex(index)}
         </span>
         <span aria-hidden="true" className={dark ? "text-white/25" : "text-brand-line"}>
           /
@@ -176,21 +183,6 @@ export function BrandLockup({
           compact
             ? "h-7 max-w-[6.5rem] sm:h-8 sm:max-w-[8rem]"
             : "h-9 max-w-[8.5rem] sm:h-10 sm:max-w-[10rem]",
-        )}
-      />
-      <span
-        className={cn(
-          "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
-          compact ? "h-7" : "h-9",
-        )}
-        aria-hidden="true"
-      />
-      <img
-        src={iitBombayLogo}
-        alt="Indian Institute of Technology Bombay"
-        className={cn(
-          "w-auto shrink-0 object-contain transition-all duration-300 ease-out",
-          compact ? "h-7 sm:h-8" : "h-9 sm:h-10",
         )}
       />
       <span
@@ -647,12 +639,6 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
                 src={miptLogo}
                 alt="MIPT Meet 2027"
                 className="h-9 w-auto max-w-[8rem] object-contain"
-              />
-              <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
-              <img
-                src={iitBombayLogo}
-                alt="Indian Institute of Technology Bombay"
-                className="h-9 w-auto object-contain"
               />
               <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
               <JubileeCelebration />

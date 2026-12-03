@@ -46,10 +46,10 @@ const additionalContacts = [
 ];
 
 const journey = [
-  { step: "1", title: "Ideas", note: "Discover" },
-  { step: "2", title: "Protection", note: "Safeguard" },
-  { step: "3", title: "Innovation", note: "Advance" },
-  { step: "4", title: "Impact", note: "Transform" },
+  { step: "01", title: "Ideas", note: "Discover" },
+  { step: "02", title: "Protection", note: "Safeguard" },
+  { step: "03", title: "Innovation", note: "Advance" },
+  { step: "04", title: "Impact", note: "Transform" },
 ];
 
 const publications = [
@@ -583,7 +583,8 @@ export function ConferenceSite() {
                 policy challenges, and build meaningful collaboration across academia, industry,
                 government, and innovation ecosystems
               </p>
-              <dl className="mt-auto grid grid-cols-2 gap-4 border-t border-brand-line pt-6 text-sm">
+
+              <dl className="mt-10 grid grid-cols-2 gap-4 border-t border-brand-line pt-6 text-sm">
                 <div>
                   <dt className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate">
                     Dates
@@ -640,7 +641,7 @@ export function ConferenceSite() {
                       {tag}
                     </span>
                     <span className="font-mono text-xs font-semibold text-brand-slate/60">
-                      {index + 1}
+                      {String(index + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <h4 className="mt-4 text-base font-semibold leading-snug text-brand-navy">
@@ -1041,7 +1042,7 @@ export function ConferenceSite() {
               </div>
 
               {/* Additional conference contact from the flyer */}
-              <div className="grid gap-5 sm:grid-cols-2">
+              <div className="grid gap-5">
                 {additionalContacts.map((person) => (
                   <a
                     key={person.email}

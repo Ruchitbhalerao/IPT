@@ -390,7 +390,7 @@ export function ExecutiveProgramme() {
                   className="group relative rounded-sm border border-brand-line bg-white p-6 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-sm bg-brand-teal-soft text-sm font-bold text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
-                    {index + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
                   <h4 className="mt-4 text-sm font-semibold leading-snug text-brand-navy">
                     {step.title}
