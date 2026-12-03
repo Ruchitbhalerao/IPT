@@ -12,9 +12,9 @@ dates, contacts, and a separate Executive Programme page.
 | **Event**      | International Conference on Management, Innovation, Intellectual Property, and Technology Transfer for Viksit Bharat (MIPT Meet 2027)                                                         |
 | **Themes**     | Management, Innovation, Intellectual Property, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology for Viksit Bharat                                        |
 | **Dates**      | 18th–20th March, 2027                                                                                                                                                                         |
-| **Venue**      | IIT Bombay, Mumbai, Maharashtra, India                                                                                                                                                        |
+| **Venue**      | P.C. SAXENA AUDITORIUM, IIT BOMBAY                                                                                                                                                            |
 | **Organisers** | Indian Institute of Technology Bombay (IIT Bombay) & Indian Institute of Technology Kharagpur (IIT Kharagpur), celebrating IIT Kharagpur Platinum Jubilee (August 18, 2025 – August 18, 2027) |
-| **Contact**    | varadraj@som.iitb.ac.in                                                                                                                                                                       |
+| **Contact**    | mipt@iitkgp.ac.in · drrkdas@iitb.ac.in                                                                                                                                                        |
 
 ## Tech stack
 
@@ -68,8 +68,8 @@ TanStack Start generates `src/routeTree.gen.ts` automatically — don't edit it 
 - Sticky navigation with Home, About, Conference Brochure, Call for Papers, Dates & Registration, Conveners, Contact Us, and Executive Programme
 - Brochure PDF in a dialog, plus a direct concept-note download
 - Scopus indexed proceeding and special issue publication highlights, eight conference highlights
-- Searchable conference themes and five submission categories
-- Important dates and registration fees (INR, excluding 18% GST)
+- Searchable conference themes and four submission categories
+- Important dates and registration fees (INR, including 18% GST)
 - Convener / Co-Convener cards with email links, plus secretariat contacts, official email copy-to-clipboard, and social links
 - Mobile navigation drawer and responsive layouts
 - Executive Programme page with schedule, fees, and application steps

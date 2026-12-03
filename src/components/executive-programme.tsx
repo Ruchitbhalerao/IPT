@@ -11,12 +11,7 @@ import {
 
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import { SectionHeading, SectionIndex, SiteFooter, SiteHeader } from "@/components/site-chrome";
-import {
-  BROCHURE_URL,
-  EXECUTIVE_EMAIL,
-  PROGRAMME_EMAIL,
-  ctaPrimary,
-} from "@/lib/site-config";
+import { BROCHURE_URL, EXECUTIVE_EMAIL, PROGRAMME_EMAIL, ctaPrimary } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ content */
@@ -89,7 +84,7 @@ export function ExecutiveProgramme() {
               </p>
 
               <div className="mt-8">
-                <SectionIndex index="01" label="Executive Programme" tone="dark" />
+                <SectionIndex index="1" label="Executive Programme" tone="dark" />
               </div>
               <h1 className="mt-4 max-w-3xl break-words font-display text-[clamp(1.9rem,7vw,2.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.7rem]">
                 IIT Kharagpur Executive Programme in{" "}
@@ -206,7 +201,7 @@ export function ExecutiveProgramme() {
       <section id="overview" className="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
         <div className="shell">
           <SectionHeading
-            index="02"
+            index="2"
             label="Programme Overview"
             title="Programme Highlights, Schedule & Fees"
             description="A blended executive development certificate programme built around structured learning, applied project work, industry mentorship, and included access to MIPT Meet 2027"
@@ -214,7 +209,7 @@ export function ExecutiveProgramme() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <article className="rounded-sm border border-brand-line bg-white p-7 sm:p-9">
-              <SectionIndex index="02.1" label="Structure" />
+              <SectionIndex index="2.1" label="Structure" />
               <h3 className="mt-4 text-2xl font-bold tracking-tight text-brand-navy">
                 60 Hours Total
               </h3>
@@ -247,7 +242,7 @@ export function ExecutiveProgramme() {
             </article>
 
             <article className="flex flex-col rounded-sm border border-brand-line bg-brand-surface p-7 sm:p-9">
-              <SectionIndex index="02.1" label="Schedule" />
+              <SectionIndex index="2.1" label="Schedule" />
               <h3 className="mt-4 text-2xl font-bold tracking-tight text-brand-navy">
                 Six Months, Alternate Weekends
               </h3>
@@ -283,7 +278,7 @@ export function ExecutiveProgramme() {
           </div>
 
           <div className="mt-14">
-            <SectionIndex index="02.2" label="Fee Tiers" />
+            <SectionIndex index="2.2" label="Fee Tiers" />
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
               Registration Fees
             </h3>
@@ -329,7 +324,7 @@ export function ExecutiveProgramme() {
           </div>
 
           <div className="mt-14">
-            <SectionIndex index="02.3" label="Programme Leadership" />
+            <SectionIndex index="2.3" label="Programme Leadership" />
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
               Learn from academia and industry
             </h3>
@@ -377,14 +372,14 @@ export function ExecutiveProgramme() {
       <section id="apply" className="scroll-mt-20 bg-white py-16 sm:py-20 lg:py-24">
         <div className="shell">
           <SectionHeading
-            index="03"
+            index="3"
             label="How to Apply & Contact"
             title="Application Steps & Contact Secretariat"
             description="Applications are submitted through the IIT Kharagpur ERP continuing education portal Follow the four steps below and reach the executive programme team if you need assistance"
           />
 
           <div className="mt-10">
-            <SectionIndex index="03.1" label="How to Apply" />
+            <SectionIndex index="3.1" label="How to Apply" />
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
               Four steps to your application
             </h3>
@@ -395,7 +390,7 @@ export function ExecutiveProgramme() {
                   className="group relative rounded-sm border border-brand-line bg-white p-6 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
                 >
                   <span className="grid h-10 w-10 place-items-center rounded-sm bg-brand-teal-soft text-sm font-bold text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
-                    {String(index + 1).padStart(2, "0")}
+                    {index + 1}
                   </span>
                   <h4 className="mt-4 text-sm font-semibold leading-snug text-brand-navy">
                     {step.title}
@@ -414,7 +409,7 @@ export function ExecutiveProgramme() {
           </div>
 
           <div className="mt-14">
-            <SectionIndex index="03.2" label="Contact Secretariat" />
+            <SectionIndex index="3.2" label="Contact Secretariat" />
             <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
               Talk to the executive programme team
             </h3>

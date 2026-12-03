@@ -14,7 +14,6 @@ import {
 
 import iitBombayLogo from "@/assets/iit-bombay-logo.svg";
 import iitKharagpurLogo from "@/assets/iit-kharagpur-logo.svg";
-import miptBadge from "@/assets/mipt-meet-2027-badge.webp";
 import miptFullLogo from "@/assets/mipt-meet-2027-full-logo.webp";
 import {
   SectionHeading,
@@ -35,40 +34,36 @@ import { cn } from "@/lib/utils";
 
 /* ------------------------------------------------------------------ content */
 
-/** Details shown in the Connect With Us section. */
-const CONTACT_EMAIL = "iptmeet@gmail.com";
-const secretariatContacts = [
+/** Official conference contact addresses from the MIPT 2027 flyer. */
+const CONTACT_EMAIL = "mipt@iitkgp.ac.in";
+const additionalContacts = [
   {
-    name: "Ms R Chameli",
-    email: "chameli.24@kgpian.iitkgp.ac.in",
-    mailto: "mailto:chameli.24@kgpian.iitkgp.ac.in",
-  },
-  {
-    name: "Ms Rishika Seal",
-    email: "rishikaseal@kgpian.iitkgp.ac.in",
-    mailto: "mailto:rishikaseal@kgpian.iitkgp.ac.in",
+    name: "Dr Ranjit Kumar Das",
+    role: "Co-Convener",
+    email: "drrkdas@iitb.ac.in",
+    mailto: "mailto:drrkdas@iitb.ac.in",
   },
 ];
 
 const journey = [
-  { step: "01", title: "Ideas", note: "Discover" },
-  { step: "02", title: "Protection", note: "Safeguard" },
-  { step: "03", title: "Innovation", note: "Advance" },
-  { step: "04", title: "Impact", note: "Transform" },
+  { step: "1", title: "Ideas", note: "Discover" },
+  { step: "2", title: "Protection", note: "Safeguard" },
+  { step: "3", title: "Innovation", note: "Advance" },
+  { step: "4", title: "Impact", note: "Transform" },
 ];
 
 const publications = [
-  "Scopus Indexed Proceeding Publication",
+  "Scopus Indexed Proceedings Publication",
   "Scopus Indexed Special Issue Publication",
 ];
 
 const features = [
-  "Separate Track for PG & UG Students",
+  "Separate Track for UG & PG Students",
   "Speaking Slots for Industry & IP Professionals",
   "Pre-Conference Workshop: March 18, 2027",
   "International Speakers Including WIPO & Max Planck Institute",
   "Special Panel on IKS & Traditional Knowledge",
-  "Special Panel on IP Professionals & Start-up Ecosystem",
+  "Special Panel for IP & Industry Professionals",
   "Special Panel on Start-up Finance & Technology Commercialization",
   "Special Panel on AI & Innovation",
 ];
@@ -84,7 +79,7 @@ const stakeholders = [
     tag: "Group 02",
     title: "Faculty",
     detail:
-      "National and international academicians and faculty members across management, law, policy, and technology",
+      "National and international academicians and faculty members across Management, IKS, Science & Technology, Law, and Policy",
   },
   {
     tag: "Group 03",
@@ -94,15 +89,14 @@ const stakeholders = [
   },
   {
     tag: "Group 04",
-    title: "PG & UG Students",
+    title: "UG & PG Students",
     detail:
-      "PG and UG students across MBA, Law, Policy, Humanities, and Science & Technology disciplines",
+      "UG and PG students across Management, Law, Policy, Humanities, Arts, Commerce, and Science & Technology disciplines",
   },
 ];
 
 const submissionCategories = [
   "Extended Abstracts Submissions",
-  "PG & UG Students Submissions",
   "Speaking Slots Executive Summary Submissions",
   "Workshop Proposal Submissions",
   "Poster Abstract Submissions",
@@ -111,11 +105,13 @@ const submissionCategories = [
 const tracks = [
   "Contemporary Management Practices in the AI & Digital Era",
   "Innovation Ecosystems & R&D Management",
-  "Indian Knowledge Systems (IKS) & Indic Management",
+  "IKS, Traditional Knowledge & Indic Management",
+  "Cultural Heritage & Inclusive Growth",
   "Technology Commercialization, IP Valuation & Venture Ecosystems",
   "IP Law, Policy, Governance & Emerging Technologies",
-  "Traditional Knowledge, Cultural Heritage & Inclusive Growth",
+  "Emerging STEM Technologies & Technology Transfer",
   "Sustainable Technologies, Public Value and Innovation for Viksit Bharat",
+  "IP & Competition Law, Judicial & Quasi-Judicial Practices, & Professional Engagement for Viksit Bharat",
 ].map((title, index) => ({ id: index + 1, title }));
 
 type MilestoneStatus = "complete" | "active" | "upcoming";
@@ -189,7 +185,7 @@ const submissionResources = [
   },
   {
     title: "Submission Categories",
-    note: "Extended abstracts, PG and UG students, speaking slots, workshop proposals, and posters",
+    note: "Extended abstracts, speaking slot executive summaries, workshop proposals, and poster abstracts",
     icon: <ArrowUpRight size={18} aria-hidden="true" />,
     href: "#conference-themes",
   },
@@ -198,15 +194,16 @@ const submissionResources = [
 const registrationFees = [
   {
     category: "Industry & IP Professionals including Trademark and Patent Agents",
-    amount: "5,000.00",
+    amount: "6,000.00",
   },
-  { category: "Faculty", amount: "4,000.00" },
+  { category: "Faculty", amount: "5,000.00" },
   { category: "Research Scholar (National & International)", amount: "2,400.00" },
   {
-    category: "PG & UG Students (MBA, Law, Policy, Humanities, Science & Technology)",
+    category:
+      "UG & PG Students (Management, Law, Policy, Humanities, Arts, Commerce, Science & Technology)",
     amount: "1,800.00",
   },
-  { category: "International Faculty & Industry, IP Professionals", amount: "5,900.00" },
+  { category: "International Faculty & Industry, IP Professionals", amount: "6,500.00" },
   { category: "Workshop Registration", amount: "950.00" },
 ];
 
@@ -323,7 +320,7 @@ export function ConferenceSite() {
     return tracks.filter(
       (track) =>
         track.title.toLowerCase().includes(normalisedQuery) ||
-        String(track.id).padStart(2, "0").includes(normalisedQuery),
+        String(track.id).includes(normalisedQuery),
     );
   }, [normalisedQuery]);
 
@@ -521,10 +518,10 @@ export function ConferenceSite() {
         <div className="shell">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              index="01"
+              index="1"
               label="Highlights"
               title="Conference Publications & Highlights"
-              description="Scopus indexed publication opportunities, international speakers, dedicated PG, UG and industry tracks, and special panels on the themes shaping Viksit Bharat"
+              description="Scopus indexed publication opportunities, international speakers, dedicated PG, UG Students and industry tracks, and special panels on the themes shaping Viksit Bharat"
               titleId="highlights-title"
             />
           </div>
@@ -566,7 +563,7 @@ export function ConferenceSite() {
       >
         <div className="shell">
           <SectionHeading
-            index="02"
+            index="2"
             label="About"
             title="Conference Overview"
             description="Organised by IIT Kharagpur & IIT Bombay, MIPT Meet 2027 is an international forum for students, researchers, practitioners, and policymakers working in Management, Science & Technology, Law, Policy, Innovation & Technology Transfer for Viksit Bharat"
@@ -606,19 +603,14 @@ export function ConferenceSite() {
               <span className="w-fit rounded-sm bg-brand-teal-soft px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-teal">
                 Official conference identity
               </span>
-              <div className="flex flex-1 items-center justify-center py-8">
-                <img
-                  src={miptBadge}
-                  alt="Official MIPT Meet 2027 conference badge — 18th–20th March, 2027"
-                  className="h-auto w-full max-w-[15rem] object-contain"
-                />
-              </div>
-              <h3 className="text-2xl font-bold tracking-tight text-brand-navy">MIPT Meet 2027</h3>
-              <p className="mt-3 text-base leading-relaxed text-brand-slate">
+              <h3 className="mt-6 text-2xl font-bold tracking-tight text-brand-navy">
+                MIPT Meet 2027
+              </h3>
+              <p className="mt-3 flex-1 pt-4 text-base leading-relaxed text-brand-slate">
                 {CONFERENCE_NAME_SHORT}
               </p>
               <p className="mt-6 border-t border-brand-line pt-6 text-sm font-semibold text-brand-magenta">
-                {CONFERENCE_DATES} · for Viksit Bharat
+                {CONFERENCE_DATES}
               </p>
             </article>
           </div>
@@ -626,7 +618,7 @@ export function ConferenceSite() {
           <div className="mt-14">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <SectionIndex index="02.1" label="Stakeholders" />
+                <SectionIndex index="2.1" label="Stakeholders" />
                 <h3 className="mt-3 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
                   Participant Groups
                 </h3>
@@ -648,7 +640,7 @@ export function ConferenceSite() {
                       {tag}
                     </span>
                     <span className="font-mono text-xs font-semibold text-brand-slate/60">
-                      0{index + 1}
+                      {index + 1}
                     </span>
                   </div>
                   <h4 className="mt-4 text-base font-semibold leading-snug text-brand-navy">
@@ -671,10 +663,10 @@ export function ConferenceSite() {
         <div className="shell">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
-              index="03"
+              index="3"
               label="Call for Papers"
               title="Conference Themes and Submissions"
-              description="Original, unpublished work is invited across seven indicative themes and five submission categories"
+              description="Original, unpublished work is invited across nine indicative themes and four submission categories"
               titleId="cfp-title"
             />
             <div className="flex w-full flex-col gap-2 lg:w-80">
@@ -682,7 +674,7 @@ export function ConferenceSite() {
                 htmlFor="track-search"
                 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-slate"
               >
-                Search the 7 themes
+                Search the 9 themes
               </label>
               <div className="flex items-center gap-2 rounded-sm border border-brand-line bg-brand-surface px-4 py-2.5 transition focus-within:border-brand-teal focus-within:bg-white focus-within:ring-4 focus-within:ring-brand-teal/10">
                 <Search size={17} className="shrink-0 text-brand-teal" aria-hidden="true" />
@@ -730,7 +722,7 @@ export function ConferenceSite() {
             className="mt-10 flex scroll-mt-20 flex-wrap items-end justify-between gap-3"
           >
             <div>
-              <SectionIndex index="03.1" label="Research Areas" />
+              <SectionIndex index="3.1" label="Research Areas" />
               <h3 className="mt-2 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
                 Conference Themes
               </h3>
@@ -749,7 +741,7 @@ export function ConferenceSite() {
                 className="group flex items-center gap-4 rounded-sm border border-brand-line bg-white p-5 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
               >
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-sm bg-brand-teal-soft text-xs font-bold text-brand-teal transition group-hover:bg-brand-teal group-hover:text-white">
-                  {String(track.id).padStart(2, "0")}
+                  {track.id}
                 </span>
                 <h3 className="flex-1 text-sm font-semibold leading-snug text-brand-navy">
                   {track.title}
@@ -808,13 +800,13 @@ export function ConferenceSite() {
             />
 
             <div className="relative max-w-3xl">
-              <SectionIndex index="03.2" label="Submission Guidelines" tone="dark" />
+              <SectionIndex index="3.2" label="Submission Guidelines" tone="dark" />
               <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-5xl">
                 Extended Abstract / Speaking Slots Guidelines
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/70">
-                Extended abstracts are limited to 1500 words, and the executive summary for a
-                speaking slot is limited to 1000 words
+                Extended abstracts are limited to 1500 words, the executive summary for a speaking
+                slot is limited to 1000 words, and poster abstracts are limited to 500 words
               </p>
             </div>
 
@@ -876,7 +868,7 @@ export function ConferenceSite() {
         <div className="shell relative">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              index="04"
+              index="4"
               label="Dates & Registration"
               title="Key Dates and Deadlines"
               description="Submission deadlines, acceptance notification, and conference dates for MIPT Meet 2027"
@@ -897,14 +889,13 @@ export function ConferenceSite() {
 
           <div className="mt-14 grid gap-8 rounded-sm border border-white/10 bg-white/[0.04] p-7 sm:p-9 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12">
             <div>
-              <SectionIndex index="04.1" label="Registration" tone="dark" />
+              <SectionIndex index="4.1" label="Registration" tone="dark" />
               <h3 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
                 Registration Information
               </h3>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/65">
                 MIPT Meet 2027 welcomes delegates from academia, industry, government, and practice
-                Choose the category that matches your participation, including workshop
-                registration
+                Choose the category that matches your participation, including workshop registration
               </p>
             </div>
 
@@ -949,7 +940,7 @@ export function ConferenceSite() {
       >
         <div className="shell">
           <SectionHeading
-            index="05"
+            index="5"
             label="Conveners"
             title="Conference Conveners"
             description="Conveners and Co-Conveners from IIT Kharagpur and IIT Bombay"
@@ -996,7 +987,7 @@ export function ConferenceSite() {
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch lg:gap-12">
             {/* Header text spanning both columns */}
             <div className="lg:col-span-2 flex flex-col gap-5">
-              <SectionIndex index="06" label="Contact Us" />
+              <SectionIndex index="6" label="Contact Us" />
               <h2
                 id="contact-title"
                 className="mt-0 text-[clamp(1.8rem,3.2vw,2.6rem)] font-bold tracking-tight leading-[1.12] text-brand-navy sm:text-[2.2rem] lg:text-[3rem]"
@@ -1004,8 +995,8 @@ export function ConferenceSite() {
                 Connect With Us
               </h2>
               <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.1vw,1.05rem)] leading-relaxed text-body-text">
-                For enquiries on submissions, registration, sponsorship, and collaboration, contact
-                the conference secretariat
+                For enquiries on submissions, registration, sponsorship, and collaboration, write to
+                the conference email ids below
               </p>
             </div>
 
@@ -1049,19 +1040,19 @@ export function ConferenceSite() {
                 </div>
               </div>
 
-              {/* Conference Secretariat cards */}
+              {/* Additional conference contact from the flyer */}
               <div className="grid gap-5 sm:grid-cols-2">
-                {secretariatContacts.map((person) => (
+                {additionalContacts.map((person) => (
                   <a
-                    key={person.name}
+                    key={person.email}
                     href={person.mailto}
-                    className="flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
+                    className="group flex flex-col rounded-md border border-brand-line/50 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:border-brand-teal/60 hover:bg-brand-surface/50 hover:shadow-md"
                   >
                     <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-brand-teal/90">
-                      Conference Secretariat
+                      Conference Contact
                     </span>
                     <span className="mt-2 block text-sm font-semibold text-brand-navy/90 leading-tight">
-                      {person.name}
+                      {person.name} ({person.role})
                     </span>
                     <span className="mt-1.5 block text-sm text-brand-slate/70 transition-colors group-hover:text-brand-magenta">
                       {person.email}

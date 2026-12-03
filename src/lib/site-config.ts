@@ -10,11 +10,11 @@ export const CONFERENCE_THEME =
 export const CONFERENCE_THEMES_INTRO =
   "Themes are indicative and any submissions related to Management, Innovations, Technology Transfer, IKS, Traditional Knowledge, Law, Policy and Science & Technology are welcome";
 export const CONFERENCE_DATES = "18th–20th March, 2027";
-export const CONFERENCE_VENUE = "IIT Bombay";
+export const CONFERENCE_VENUE = "P.C. SAXENA AUDITORIUM, IIT BOMBAY";
 export const JUBILEE_NOTE =
   "Celebrating IIT Kharagpur Platinum Jubilee (August 18, 2025 – August 18, 2027)";
 
-export const EMAIL = "varadraj@som.iitb.ac.in";
+export const EMAIL = "mipt@iitkgp.ac.in";
 export const CONCEPT_NOTE = "/downloads/ipt-meet-2027-concept-note.pdf";
 export const BROCHURE_URL = "/DeepTech-Strategy-Commercialisation-Brochure.pdf";
 export const ERP_URL = "https://erp.iitkgp.ac.in/CEP/courses.htm";

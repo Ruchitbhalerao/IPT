@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUp, Download, Menu, X } from "lucide-react";
 
+import iitBombayLogo from "@/assets/iit-bombay-logo.svg";
 import iitJubilee from "@/assets/iit-kharagpur-platinum-jubilee.webp";
 import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
@@ -175,6 +176,21 @@ export function BrandLockup({
           compact
             ? "h-7 max-w-[6.5rem] sm:h-8 sm:max-w-[8rem]"
             : "h-9 max-w-[8.5rem] sm:h-10 sm:max-w-[10rem]",
+        )}
+      />
+      <span
+        className={cn(
+          "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
+          compact ? "h-7" : "h-9",
+        )}
+        aria-hidden="true"
+      />
+      <img
+        src={iitBombayLogo}
+        alt="Indian Institute of Technology Bombay"
+        className={cn(
+          "w-auto shrink-0 object-contain transition-all duration-300 ease-out",
+          compact ? "h-7 sm:h-8" : "h-9 sm:h-10",
         )}
       />
       <span
@@ -594,7 +610,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 MIPT Meet 2027 Brochure
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-brand-slate">
-                Publications, eight conference highlights, seven themes, important dates, submission
+                Publications, eight conference highlights, nine themes, important dates, submission
                 guidelines, registration fees, and conference conveners are all covered on this
                 website
               </p>
@@ -631,6 +647,12 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
                 src={miptLogo}
                 alt="MIPT Meet 2027"
                 className="h-9 w-auto max-w-[8rem] object-contain"
+              />
+              <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
+              <img
+                src={iitBombayLogo}
+                alt="Indian Institute of Technology Bombay"
+                className="h-9 w-auto object-contain"
               />
               <span className="h-8 w-px bg-brand-line" aria-hidden="true" />
               <JubileeCelebration />
