@@ -702,7 +702,8 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
               <li>
                 <a
                   href={CONCEPT_NOTE}
-                  download={CONCEPT_NOTE_FILENAME}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm text-white/70 transition hover:text-white"
                 >
                   Conference Details (pdf)
