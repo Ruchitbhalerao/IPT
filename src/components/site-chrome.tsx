@@ -7,6 +7,7 @@ import miptLogo from "@/assets/mipt-meet-2027-logo.webp";
 import { SOCIAL_LINKS } from "@/lib/social-links";
 import {
   CONCEPT_NOTE,
+  CONCEPT_NOTE_FILENAME,
   CONFERENCE_DATES,
   CONFERENCE_NAME_SHORT,
   CONFERENCE_VENUE,
@@ -585,7 +586,11 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 Conference concept, themes, submission details, and contact information in one
                 document
               </p>
-              <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
+              <a
+                href={CONCEPT_NOTE}
+                download={CONCEPT_NOTE_FILENAME}
+                className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}
+              >
                 <Download size={16} aria-hidden="true" />
                 Download
               </a>
@@ -605,7 +610,11 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
                 guidelines, registration fees, and conference conveners are all covered on this
                 website
               </p>
-              <a href={CONCEPT_NOTE} download className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}>
+              <a
+                href={CONCEPT_NOTE}
+                download={CONCEPT_NOTE_FILENAME}
+                className={cn(ctaPrimary, "mt-4 w-full sm:w-auto")}
+              >
                 <Download size={16} aria-hidden="true" />
                 Download
               </a>
@@ -690,6 +699,7 @@ export function SiteFooter({ variant = "home" }: { variant?: "home" | "executive
               <li>
                 <a
                   href={CONCEPT_NOTE}
+                  download={CONCEPT_NOTE_FILENAME}
                   className="text-sm text-white/70 transition hover:text-white"
                 >
                   Conference Details (pdf)

@@ -16,6 +16,7 @@ export const JUBILEE_NOTE =
 
 export const EMAIL = "mipt@iitkgp.ac.in";
 export const CONCEPT_NOTE = "/downloads/mipt-meet-2027-concept-note.pdf";
+export const CONCEPT_NOTE_FILENAME = "MIPT_27.pdf";
 export const BROCHURE_URL = "/DeepTech-Strategy-Commercialisation-Brochure.pdf";
 export const ERP_URL = "https://erp.iitkgp.ac.in/CEP/courses.htm";
 export const EXECUTIVE_EMAIL = "iitexecutiveprogramme@gmail.com";

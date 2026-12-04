@@ -95,12 +95,27 @@ const stakeholders = [
   },
 ];
 
-const submissionCategories = [
-  "Extended Abstracts Submissions",
-  "Speaking Slots Executive Summary Submissions",
-  "Workshop Proposal Submissions",
-  "Poster Abstract Submissions",
+/** Official submission forms for each category. */
+const conferenceSubmissions = [
+  {
+    label: "Extended Abstracts Submissions",
+    url: "https://forms.gle/cbPwebPeRePehgbTA",
+  },
+  {
+    label: "Speaking Slots Executive Summary Submissions",
+    url: "https://forms.gle/GLPRVCyMMyp7BtPM9",
+  },
+  {
+    label: "Workshop Proposal Submissions",
+    url: "https://forms.gle/RrC5xjf7jSnSwRpX7",
+  },
+  {
+    label: "Poster Abstract Submissions",
+    url: "https://forms.gle/7agsfC7ujioWnhBYA",
+  },
 ];
+
+const submissionCategories = conferenceSubmissions.map(({ label }) => label);
 
 const tracks = [
   "Contemporary Management Practices in the AI & Digital Era",
@@ -846,6 +861,49 @@ export function ConferenceSite() {
                   </article>
                 );
               })}
+            </div>
+          </div>
+
+          {/* 3.3 — direct submission links for each category */}
+          <div className="mt-12 rounded-sm border border-brand-line bg-brand-surface p-7 sm:p-9">
+            <SectionIndex index="3.3" label="Conference Submissions" />
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <h3 className="text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl">
+                Conference Submissions
+              </h3>
+              <p className="max-w-md text-sm leading-relaxed text-brand-slate">
+                Choose the form that matches your submission category
+              </p>
+            </div>
+
+            <div className="mt-7 grid gap-5 sm:grid-cols-2">
+              {conferenceSubmissions.map(({ label, url }, index) => (
+                <a
+                  key={label}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col rounded-sm border border-brand-line bg-white p-6 transition hover:border-brand-teal/40 hover:shadow-md hover:shadow-brand-navy/5"
+                >
+                  <div className="flex items-center justify-between border-b border-brand-line/80 pb-3">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-magenta">
+                      Submission {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <FileText size={18} className="text-brand-teal" aria-hidden="true" />
+                  </div>
+                  <h4 className="mt-4 text-base font-semibold leading-snug text-brand-navy">
+                    {label}
+                  </h4>
+                  <span className="mt-2 inline-flex items-start gap-1.5 break-all text-sm font-medium text-brand-teal transition-colors group-hover:text-brand-magenta">
+                    <span>{url}</span>
+                    <ArrowUpRight
+                      size={15}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
