@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 
 /** Pads only the leading index segment to two digits: "2" -> "02", "3.2" -> "03.2". */
 function formatIndex(index: string): string {
-  const [first, ...rest] = index.split(".");
+  const [first = "", ...rest] = index.split(".");
   const paddedFirst = /^\d+$/.test(first) ? first.padStart(2, "0") : first;
   return [paddedFirst, ...rest].join(".");
 }
@@ -57,7 +57,7 @@ export function SectionIndex({
     <div className="flex items-center gap-3">
       <p
         className={cn(
-          "flex items-center gap-2.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em]",
+          "flex items-center gap-2.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] tiny:whitespace-normal",
           dark ? "text-brand-teal-soft/80" : "text-brand-teal",
         )}
       >
@@ -76,7 +76,10 @@ export function SectionIndex({
       </p>
       <span
         aria-hidden="true"
-        className={cn("h-px min-w-8 max-w-[4rem] flex-1", dark ? "bg-white/20" : "bg-brand-line")}
+        className={cn(
+          "h-px min-w-8 max-w-[4rem] flex-1 tiny:hidden",
+          dark ? "bg-white/20" : "bg-brand-line",
+        )}
       />
     </div>
   );
@@ -135,7 +138,7 @@ function JubileeCelebration({ compact = false }: { compact?: boolean }) {
       aria-label="Celebrating IIT Kharagpur Platinum Jubilee, August 18 2025 to August 18 2027"
       className={cn(
         "flex shrink-0 flex-col items-center justify-center leading-none",
-        compact ? "hidden sm:flex" : "flex",
+        compact ? "hidden sm:flex" : "flex tiny:hidden",
       )}
     >
       <span
@@ -182,13 +185,13 @@ export function BrandLockup({
           "w-auto object-contain transition-all duration-300 ease-out",
           compact
             ? "h-7 max-w-[6.5rem] sm:h-8 sm:max-w-[8rem]"
-            : "h-9 max-w-[8.5rem] sm:h-10 sm:max-w-[10rem]",
+            : "h-9 max-w-[8.5rem] sm:h-10 sm:max-w-[10rem] xl:h-8 xl:max-w-[8rem] 2xl:h-10 2xl:max-w-[10rem] tiny:h-7 tiny:max-w-[6.5rem]",
         )}
       />
       <span
         className={cn(
           "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
-          compact ? "h-7" : "h-9",
+          compact ? "h-7" : "h-9 xl:h-8 2xl:h-9 tiny:h-7",
         )}
         aria-hidden="true"
       />
@@ -196,7 +199,7 @@ export function BrandLockup({
       <span
         className={cn(
           "w-px shrink-0 bg-brand-line transition-all duration-300 ease-out",
-          compact ? "hidden h-7 sm:block" : "h-9",
+          compact ? "hidden h-7 sm:block" : "h-9 xl:h-8 2xl:h-9 tiny:hidden",
         )}
         aria-hidden="true"
       />
@@ -205,7 +208,7 @@ export function BrandLockup({
         alt="IIT Kharagpur Platinum Jubilee emblem, 1951–2027"
         className={cn(
           "w-auto shrink-0 object-contain transition-all duration-300 ease-out",
-          compact ? "h-7 sm:h-8" : "h-9 sm:h-10",
+          compact ? "h-7 sm:h-8" : "h-9 sm:h-10 xl:h-8 2xl:h-10 tiny:h-7",
         )}
       />
     </span>
@@ -361,7 +364,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
             mobile
               ? "my-3 inline-flex w-full items-center justify-center rounded-sm bg-brand-magenta px-5 py-3 text-sm font-semibold text-white"
               : cn(
-                  "ml-2 inline-flex shrink-0 items-center whitespace-nowrap rounded-sm bg-brand-magenta px-4 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-magenta/90",
+                  "ml-1 inline-flex shrink-0 items-center whitespace-nowrap rounded-sm bg-brand-magenta px-3 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:bg-brand-magenta/90 2xl:ml-2 2xl:px-4 2xl:text-sm",
                   collapsed ? "py-1.5" : "py-2",
                 )
           }
@@ -377,7 +380,7 @@ export function SiteHeader({ variant = "home" }: { variant?: "home" | "executive
           active ? "text-brand-magenta" : "text-brand-navy",
         )
       : cn(
-          "whitespace-nowrap rounded-sm px-2.5 text-[13px] font-medium transition-all duration-300",
+          "whitespace-nowrap rounded-sm px-2 text-xs font-medium transition-all duration-300 2xl:px-2.5 2xl:text-[13px]",
           collapsed ? "py-1.5" : "py-2",
           active
             ? "bg-brand-surface text-brand-navy"

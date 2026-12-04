@@ -1053,7 +1053,7 @@ export function ConferenceSite() {
               >
                 Connect With Us
               </h2>
-              <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.1vw,1.05rem)] leading-relaxed text-body-text">
+              <p className="mt-2 max-w-xl text-[clamp(0.95rem,1.1vw,1.05rem)] leading-relaxed text-brand-slate">
                 For enquiries on submissions, registration, sponsorship, and collaboration, write to
                 the conference email ids below
               </p>
