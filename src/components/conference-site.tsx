@@ -194,13 +194,13 @@ const submissionResources = [
     icon: <Layout size={18} aria-hidden="true" />,
   },
   {
-    title: "Originality Requirement",
-    note: "All submissions must be original, unpublished, and not currently under review elsewhere",
+    title: "Poster Abstract Submission",
+    note: "500 words",
     icon: <File size={18} aria-hidden="true" />,
   },
   {
-    title: "Submission Categories",
-    note: "Extended abstracts, speaking slot executive summaries, workshop proposals, and poster abstracts",
+    title: "All submissions must be original, unpublished, and not currently under review elsewhere",
+    note: "",
     icon: <ArrowUpRight size={18} aria-hidden="true" />,
     href: "#conference-themes",
   },
@@ -847,7 +847,9 @@ export function ConferenceSite() {
                     <h3 className="text-base font-semibold leading-snug text-white">
                       {resource.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-white/60">{resource.note}</p>
+                    {resource.note && (
+                      <p className="text-sm leading-relaxed text-white/60">{resource.note}</p>
+                    )}
                   </>
                 );
 
